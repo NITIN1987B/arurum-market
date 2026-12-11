@@ -1,0 +1,908 @@
+{
+  "ndcg_at_10": 0.5333070150658129,
+  "recall_at_10": 0.20505730828311475,
+  "mrr_at_10": 0.7125,
+  "latency_p50_ms": 2.6799140000548505,
+  "latency_p95_ms": 3.296738300196011,
+  "ann_at_10": 1.0,
+  "configuracion_evaluada": "Qdrant aurum_products, hnsw_ef=128 (de config.toml), top_k=10, full_scan_threshold=10 KB",
+  "metodologia": {
+    "ndcg": "ganancia lineal = relevancia (E=3,S=2,C=1,I=0), descuento 1/log2(rank+1); IDCG con los juicios de la consulta",
+    "recall_y_mrr": "relevantes = E y S; Recall con denominador = total de E+S de la consulta (con techo)",
+    "productos_sin_juicio": "cuentan como relevancia 0 (no relevantes); se informa judged_at_10 y un nDCG condensado como sensibilidad",
+    "latencias": "3 rondas de calentamiento y 200 búsquedas individuales; Qdrant incluye HTTP; sin codificar la consulta; no comparar Qdrant con FAISS en proceso",
+    "consultas": "8 consultas de desarrollo sobre el catálogo completo (15000 productos)",
+    "evaluacion_ciega": "no se calcula ninguna métrica: no hay etiquetas visibles"
+  },
+  "entorno": {
+    "python": "3.12.3",
+    "so": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpus": 12,
+    "gpu": "NVIDIA GeForce RTX 2060",
+    "faiss": "1.16.1",
+    "torch": "2.15.0+cu132",
+    "qdrant_servidor": "1.20.3",
+    "hilos_faiss": 1
+  },
+  "coleccion_evaluada": "aurum_products",
+  "desarrollo_por_configuracion": {
+    "FAISS_Flat": {
+      "ranking": {
+        "ndcg_at_10": 0.5333070150658129,
+        "ndcg_condensado": 0.5932500520192023,
+        "recall_at_10": 0.20505730828311475,
+        "mrr_at_10": 0.7125,
+        "judged_at_10": 0.55,
+        "techo_recall": 0.5188024341250148
+      },
+      "ann_at_10": 1.0,
+      "ann_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 1.0,
+        "33633": 1.0,
+        "38249": 1.0,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "latency_p50_ms": 0.938299999688752,
+      "latency_p95_ms": 1.035807800008115
+    },
+    "Qdrant_exacta": {
+      "ranking": {
+        "ndcg_at_10": 0.5333070150658129,
+        "ndcg_condensado": 0.5932500520192023,
+        "recall_at_10": 0.20505730828311475,
+        "mrr_at_10": 0.7125,
+        "judged_at_10": 0.55,
+        "techo_recall": 0.5188024341250148
+      },
+      "ann_at_10": 1.0,
+      "ann_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 1.0,
+        "33633": 1.0,
+        "38249": 1.0,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "latency_p50_ms": 3.022006499577401,
+      "latency_p95_ms": 3.4860676004882403
+    },
+    "Qdrant_hnsw_ef32": {
+      "ranking": {
+        "ndcg_at_10": 0.5352389751240323,
+        "ndcg_condensado": 0.5932500520192023,
+        "recall_at_10": 0.20505730828311475,
+        "mrr_at_10": 0.71875,
+        "judged_at_10": 0.55,
+        "techo_recall": 0.5188024341250148
+      },
+      "ann_at_10": 0.9624999999999999,
+      "ann_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 0.9,
+        "33633": 1.0,
+        "38249": 0.8,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "latency_p50_ms": 2.343347500300297,
+      "latency_p95_ms": 3.1973740499324776
+    },
+    "Qdrant_hnsw_ef64": {
+      "ranking": {
+        "ndcg_at_10": 0.5333070150658129,
+        "ndcg_condensado": 0.5932500520192023,
+        "recall_at_10": 0.20505730828311475,
+        "mrr_at_10": 0.7125,
+        "judged_at_10": 0.55,
+        "techo_recall": 0.5188024341250148
+      },
+      "ann_at_10": 0.9875,
+      "ann_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 0.9,
+        "33633": 1.0,
+        "38249": 1.0,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "latency_p50_ms": 3.087366999807273,
+      "latency_p95_ms": 3.64802810004221
+    },
+    "Qdrant_hnsw_ef128": {
+      "ranking": {
+        "ndcg_at_10": 0.5333070150658129,
+        "ndcg_condensado": 0.5932500520192023,
+        "recall_at_10": 0.20505730828311475,
+        "mrr_at_10": 0.7125,
+        "judged_at_10": 0.55,
+        "techo_recall": 0.5188024341250148
+      },
+      "ann_at_10": 1.0,
+      "ann_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 1.0,
+        "33633": 1.0,
+        "38249": 1.0,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "latency_p50_ms": 2.6799140000548505,
+      "latency_p95_ms": 3.296738300196011
+    },
+    "Qdrant_hnsw_ef256": {
+      "ranking": {
+        "ndcg_at_10": 0.5333070150658129,
+        "ndcg_condensado": 0.5932500520192023,
+        "recall_at_10": 0.20505730828311475,
+        "mrr_at_10": 0.7125,
+        "judged_at_10": 0.55,
+        "techo_recall": 0.5188024341250148
+      },
+      "ann_at_10": 1.0,
+      "ann_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 1.0,
+        "33633": 1.0,
+        "38249": 1.0,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "latency_p50_ms": 3.1461935000152152,
+      "latency_p95_ms": 3.660986249997222
+    }
+  },
+  "ranking_por_consulta": {
+    "FAISS_Flat": {
+      "13357": {
+        "ndcg_at_10": 0.6278294894379945,
+        "ndcg_condensado": 0.6787806425578297,
+        "recall_at_10": 0.22580645161290322,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.7,
+        "techo_recall": 0.3225806451612903,
+        "relevantes_total": 31
+      },
+      "18868": {
+        "ndcg_at_10": 0.3147087763301357,
+        "ndcg_condensado": 0.4572235420243386,
+        "recall_at_10": 0.3333333333333333,
+        "mrr_at_10": 0.5,
+        "judged_at_10": 0.4,
+        "techo_recall": 1.0,
+        "relevantes_total": 9
+      },
+      "28703": {
+        "ndcg_at_10": 0.8357804136936718,
+        "ndcg_condensado": 0.8701249883466592,
+        "recall_at_10": 0.20512820512820512,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.8,
+        "techo_recall": 0.2564102564102564,
+        "relevantes_total": 39
+      },
+      "31224": {
+        "ndcg_at_10": 0.43719209802327536,
+        "ndcg_condensado": 0.4787355958523025,
+        "recall_at_10": 0.2,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.3,
+        "techo_recall": 0.6666666666666666,
+        "relevantes_total": 15
+      },
+      "33633": {
+        "ndcg_at_10": 0.0,
+        "ndcg_condensado": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "judged_at_10": 0.0,
+        "techo_recall": 1.0,
+        "relevantes_total": 4
+      },
+      "38249": {
+        "ndcg_at_10": 0.1487639058405727,
+        "ndcg_condensado": 0.3589542101716347,
+        "recall_at_10": 0.05714285714285714,
+        "mrr_at_10": 0.2,
+        "judged_at_10": 0.2,
+        "techo_recall": 0.2857142857142857,
+        "relevantes_total": 35
+      },
+      "43240": {
+        "ndcg_at_10": 0.9021814372008532,
+        "ndcg_condensado": 0.9021814372008532,
+        "recall_at_10": 0.2857142857142857,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 1.0,
+        "techo_recall": 0.2857142857142857,
+        "relevantes_total": 35
+      },
+      "61533": {
+        "ndcg_at_10": 1.0,
+        "ndcg_condensado": 1.0,
+        "recall_at_10": 0.3333333333333333,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 1.0,
+        "techo_recall": 0.3333333333333333,
+        "relevantes_total": 30
+      }
+    },
+    "Qdrant_hnsw_ef128": {
+      "13357": {
+        "ndcg_at_10": 0.6278294894379945,
+        "ndcg_condensado": 0.6787806425578297,
+        "recall_at_10": 0.22580645161290322,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.7,
+        "techo_recall": 0.3225806451612903,
+        "relevantes_total": 31
+      },
+      "18868": {
+        "ndcg_at_10": 0.3147087763301357,
+        "ndcg_condensado": 0.4572235420243386,
+        "recall_at_10": 0.3333333333333333,
+        "mrr_at_10": 0.5,
+        "judged_at_10": 0.4,
+        "techo_recall": 1.0,
+        "relevantes_total": 9
+      },
+      "28703": {
+        "ndcg_at_10": 0.8357804136936718,
+        "ndcg_condensado": 0.8701249883466592,
+        "recall_at_10": 0.20512820512820512,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.8,
+        "techo_recall": 0.2564102564102564,
+        "relevantes_total": 39
+      },
+      "31224": {
+        "ndcg_at_10": 0.43719209802327536,
+        "ndcg_condensado": 0.4787355958523025,
+        "recall_at_10": 0.2,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.3,
+        "techo_recall": 0.6666666666666666,
+        "relevantes_total": 15
+      },
+      "33633": {
+        "ndcg_at_10": 0.0,
+        "ndcg_condensado": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "judged_at_10": 0.0,
+        "techo_recall": 1.0,
+        "relevantes_total": 4
+      },
+      "38249": {
+        "ndcg_at_10": 0.1487639058405727,
+        "ndcg_condensado": 0.3589542101716347,
+        "recall_at_10": 0.05714285714285714,
+        "mrr_at_10": 0.2,
+        "judged_at_10": 0.2,
+        "techo_recall": 0.2857142857142857,
+        "relevantes_total": 35
+      },
+      "43240": {
+        "ndcg_at_10": 0.9021814372008532,
+        "ndcg_condensado": 0.9021814372008532,
+        "recall_at_10": 0.2857142857142857,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 1.0,
+        "techo_recall": 0.2857142857142857,
+        "relevantes_total": 35
+      },
+      "61533": {
+        "ndcg_at_10": 1.0,
+        "ndcg_condensado": 1.0,
+        "recall_at_10": 0.3333333333333333,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 1.0,
+        "techo_recall": 0.3333333333333333,
+        "relevantes_total": 30
+      }
+    }
+  },
+  "verificacion_hnsw": {
+    "configuracion_servidor": {
+      "dimension": 384,
+      "distancia": "Cosine",
+      "hnsw_m": 16,
+      "hnsw_ef_construct": 100,
+      "indexing_threshold_kb": 1000,
+      "full_scan_threshold_kb": 10
+    },
+    "segmentos": [
+      {
+        "segment_type": "plain",
+        "num_vectors": 152,
+        "num_indexed_vectors": 0
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 4352,
+        "num_indexed_vectors": 4352
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 3840,
+        "num_indexed_vectors": 3840
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 3072,
+        "num_indexed_vectors": 3072
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 2048,
+        "num_indexed_vectors": 2048
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 1536,
+        "num_indexed_vectors": 1536
+      }
+    ],
+    "estado": "green",
+    "indexed_vectors_count": 14848,
+    "points_count": 15000,
+    "ann_at_10_por_ef": {
+      "1": 0.825,
+      "4": 0.825,
+      "16": 0.95,
+      "32": 0.9624999999999999,
+      "64": 0.9875,
+      "128": 1.0,
+      "256": 1.0
+    },
+    "ann_at_10_exacta": 1.0,
+    "grafo_activo": true,
+    "ann_at_10_con_ef_final": 1.0
+  },
+  "config_toml": {
+    "sha256": "cdf23508669ded4aa2016edf513660227554e527af4249f9ec61664196f30378",
+    "coincide_con_servidor": true,
+    "sin_cambios_tras_fase_ciega": true
+  },
+  "filtros": [
+    {
+      "workload_id": "FILTER-001",
+      "marca": "Einhell",
+      "resultados": 10,
+      "todos_cumplen": true,
+      "product_ids": [
+        "B01N6Y6G16",
+        "B00IYEEY0Q",
+        "B08ZMZZRJH",
+        "B01AB2KU5G",
+        "B07GSD93Q8",
+        "B0798C8QF6",
+        "B01BMABAXM",
+        "B01N1Q5GCJ",
+        "B00T6JXOOU",
+        "B00G66VIOY"
+      ]
+    },
+    {
+      "workload_id": "FILTER-002",
+      "marca": "Apple",
+      "resultados": 10,
+      "todos_cumplen": true,
+      "product_ids": [
+        "B07YDY7MVN",
+        "B00M4L4O96",
+        "B09335VHTN",
+        "B0721XQDY5",
+        "B07H8GXMQ9",
+        "B01EY3YAOA",
+        "B07F7BWMRC",
+        "B07S2SMN87",
+        "B07YM1BLQ3",
+        "B07TFH87BK"
+      ]
+    },
+    {
+      "workload_id": "FILTER-003",
+      "marca": "NIKE",
+      "resultados": 10,
+      "todos_cumplen": true,
+      "product_ids": [
+        "B084GDT32J",
+        "B014ZV7548",
+        "B01MZ412XL",
+        "B014ZV76UG",
+        "B014ZV6S1Y",
+        "B08Q8RF8LN",
+        "B0784R68KD",
+        "B00PZ8ZLKG",
+        "B07ZTW38C9",
+        "B079QJ8891"
+      ]
+    },
+    {
+      "workload_id": "FILTER-004",
+      "marca": "SAMSUNG",
+      "resultados": 10,
+      "todos_cumplen": true,
+      "product_ids": [
+        "B0913JG3QF",
+        "B07Y8WBSP8",
+        "B07JCF1TQ4",
+        "B083QTRM4P",
+        "B08KNX9YYH",
+        "B07SPHG265",
+        "B083VGYB3T",
+        "B06XXPL9G9",
+        "B07PQ4MPT6",
+        "B08MDCQY9H"
+      ]
+    }
+  ],
+  "duplicados_desarrollo": {
+    "regla": "solo_similitud",
+    "umbral_vectorial": 0.912363,
+    "metricas": {
+      "tp": 7,
+      "fp": 0,
+      "tn": 7,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "acierto_product_id": 1.0,
+      "product_id_correctos": 7
+    },
+    "coincide_con_09_duplicados": true,
+    "origen_calibracion": "altas_desarrollo.csv"
+  },
+  "eventos": {
+    "origen": "10_eventos.json",
+    "coleccion_pruebas": "aurum_products_eventos",
+    "configuracion_coleccion": {
+      "vectores": {
+        "size": 384,
+        "distance": "Cosine"
+      },
+      "hnsw": {
+        "m": 16,
+        "ef_construct": 100,
+        "full_scan_threshold_kb": 10
+      },
+      "indexing_threshold_kb": 1000
+    },
+    "comprobaciones": {
+      "idempotencia_payloads": true,
+      "idempotencia_vectores": true,
+      "recuento_esperado": true,
+      "ids_iguales_al_esperado": true,
+      "borrados_ausentes": true,
+      "altas_presentes": true,
+      "metadatos_iguales_al_esperado": true,
+      "metadatos_distintos": [],
+      "vectores_afectados_max_dif": 0.0,
+      "vectores_afectados_ok": true,
+      "vectores_sin_cambios": {
+        "muestra": 300,
+        "max_dif": 0.0,
+        "ok": true
+      },
+      "coleccion_original_intacta": true,
+      "coleccion_original_recuento": 15000
+    },
+    "visibilidad": {
+      "actualizacion": {
+        "sequence": 1,
+        "record_id": "e1a0e559-6a49-5be5-b617-ec8a4899e975",
+        "por_id": {
+          "visible": true,
+          "intentos": 1,
+          "ms": 2.335102999495575
+        },
+        "por_busqueda": {
+          "visible": true,
+          "intentos": 1,
+          "ms": 12.782061000507383,
+          "posicion_en_top10": 1
+        }
+      },
+      "eliminacion": {
+        "sequence": 9,
+        "record_id": "096e4fea-09d7-54de-b2a4-3e11a4007cfc",
+        "por_id": {
+          "visible": true,
+          "intentos": 1,
+          "ms": 2.35457700000552
+        },
+        "por_busqueda": {
+          "visible": true,
+          "intentos": 1,
+          "ms": 3.8754440001866897,
+          "posicion_en_top10": null
+        }
+      },
+      "alta": {
+        "sequence": 17,
+        "record_id": "b3eb4062-44fd-5e1a-bbdf-1d5357452d74",
+        "por_id": {
+          "visible": true,
+          "intentos": 1,
+          "ms": 2.173864999349462
+        },
+        "por_busqueda": {
+          "visible": true,
+          "intentos": 1,
+          "ms": 5.235018999883323,
+          "posicion_en_top10": 1
+        }
+      }
+    },
+    "segundos_ejecucion": [
+      0.35944789499990293,
+      0.19876205199943797
+    ],
+    "ms_por_evento": [
+      {
+        "min": 2.999998999257514,
+        "mediana": 4.816002000552544,
+        "max": 45.77496500041889
+      },
+      {
+        "min": 2.469140999892261,
+        "mediana": 3.8517715001944453,
+        "max": 50.38328000046022
+      }
+    ]
+  },
+  "atribucion_errores": [
+    {
+      "origen": "índice",
+      "consulta": "38249",
+      "texto": "estantes sin taladro habitacion",
+      "descripcion": "HNSW de FAISS (M=16, efSearch=64) pierde vecinos que el oráculo exacto sí recupera",
+      "evidencia": {
+        "vecinos_perdidos": [
+          {
+            "rank_exacto": 1,
+            "product_id": "1683258703",
+            "esci": "sin juicio",
+            "titulo": "La buena cocina sin sal"
+          },
+          {
+            "rank_exacto": 2,
+            "product_id": "B08KSL2NGZ",
+            "esci": "sin juicio",
+            "titulo": "McFly - Nowhere Left To Run"
+          },
+          {
+            "rank_exacto": 3,
+            "product_id": "B098GX2DDJ",
+            "esci": "sin juicio",
+            "titulo": "Máscaras sin nombre"
+          },
+          {
+            "rank_exacto": 4,
+            "product_id": "B07TJKBT7T",
+            "esci": "sin juicio",
+            "titulo": "Lawless Darkness [Vinilo]"
+          },
+          {
+            "rank_exacto": 6,
+            "product_id": "1661380700",
+            "esci": "sin juicio",
+            "titulo": "Consolación a Polibio"
+          },
+          {
+            "rank_exacto": 7,
+            "product_id": "B00000JALK",
+            "esci": "sin juicio",
+            "titulo": "You Stole the Sun from.."
+          },
+          {
+            "rank_exacto": 8,
+            "product_id": "B07WGWMTCG",
+            "esci": "sin juicio",
+            "titulo": "Homecoming - Season 1"
+          },
+          {
+            "rank_exacto": 9,
+            "product_id": "B06XKKSPGG",
+            "esci": "sin juicio",
+            "titulo": "Angeles sin alas"
+          }
+        ],
+        "ann_at_10": 0.2,
+        "ndcg_exacto": 0.1487639058405727,
+        "ndcg_hnsw": 0.568003577662161
+      },
+      "descartado_otras_causas": "el vecino exacto es correcto: la pérdida desaparece con efSearch=256 (06_diagnostico_38249.json)"
+    },
+    {
+      "origen": "índice",
+      "descripcion": "Qdrant en aurum_products con hnsw_ef=1: el grafo pierde vecinos exactos",
+      "evidencia": {
+        "ann_at_10": 0.825,
+        "n_perdidos": 14,
+        "vecinos_perdidos": [
+          {
+            "consulta": "13357",
+            "rank_exacto": 5,
+            "product_id": "B091BWS8VF",
+            "esci": "sin juicio"
+          },
+          {
+            "consulta": "28703",
+            "rank_exacto": 4,
+            "product_id": "B00O6T7N2O",
+            "esci": "sin juicio"
+          },
+          {
+            "consulta": "31224",
+            "rank_exacto": 9,
+            "product_id": "B07YFFGWR5",
+            "esci": "sin juicio"
+          },
+          {
+            "consulta": "31224",
+            "rank_exacto": 8,
+            "product_id": "0130085316",
+            "esci": "sin juicio"
+          },
+          {
+            "consulta": "31224",
+            "rank_exacto": 10,
+            "product_id": "B07CQ5RQX9",
+            "esci": "sin juicio"
+          },
+          {
+            "consulta": "31224",
+            "rank_exacto": 5,
+            "product_id": "B00CES5A60",
+            "esci": "sin juicio"
+          },
+          {
+            "consulta": "38249",
+            "rank_exacto": 10,
+            "product_id": "B09BHVMCC3",
+            "esci": "E"
+          },
+          {
+            "consulta": "38249",
+            "rank_exacto": 6,
+            "product_id": "1661380700",
+            "esci": "sin juicio"
+          },
+          {
+            "consulta": "38249",
+            "rank_exacto": 1,
+            "product_id": "1683258703",
+            "esci": "sin juicio"
+          },
+          {
+            "consulta": "38249",
+            "rank_exacto": 3,
+            "product_id": "B098GX2DDJ",
+            "esci": "sin juicio"
+          }
+        ],
+        "ann_con_ef_final": 1.0
+      },
+      "descartado_otras_causas": "la búsqueda exacta de la misma colección da ANN@10 = 1.0"
+    },
+    {
+      "origen": "representación",
+      "criterio": "automático: producto juzgado I por encima de productos juzgados E en el ranking exacto",
+      "consulta": "18868",
+      "texto": "botines marrones mujer tacon medio",
+      "evidencia": {
+        "consulta": "18868",
+        "texto": "botines marrones mujer tacon medio",
+        "rank_exacto_I": 5,
+        "product_id_I": "B079FTG3Z7",
+        "titulo_I": "find. Botines con Puntera y Tacón Bajo Mujer, Plateado (Silver Silver)",
+        "score_I": 0.8951130509376526,
+        "E_por_detras": 6,
+        "mejor_E_por_detras": {
+          "rank_exacto": 6,
+          "product_id": "B071RN7FHT",
+          "titulo": "find. Botines Chelsea de Ante para Mujer, Marrón (Congo), 38 EU"
+        }
+      },
+      "descartado_otras_causas": "es la búsqueda exacta (Flat): el índice no interviene"
+    },
+    {
+      "origen": "representación",
+      "criterio": "inspección manual de títulos del ranking exacto",
+      "consulta": "38249",
+      "texto": "estantes sin taladro habitacion",
+      "evidencia": {
+        "top5_exacto": [
+          {
+            "rank": 1,
+            "product_id": "1683258703",
+            "esci": "sin juicio",
+            "score": 0.8716410398483276,
+            "titulo": "La buena cocina sin sal"
+          },
+          {
+            "rank": 2,
+            "product_id": "B08KSL2NGZ",
+            "esci": "sin juicio",
+            "score": 0.859485924243927,
+            "titulo": "McFly - Nowhere Left To Run"
+          },
+          {
+            "rank": 3,
+            "product_id": "B098GX2DDJ",
+            "esci": "sin juicio",
+            "score": 0.8585972189903259,
+            "titulo": "Máscaras sin nombre"
+          },
+          {
+            "rank": 4,
+            "product_id": "B07TJKBT7T",
+            "esci": "sin juicio",
+            "score": 0.8551062941551208,
+            "titulo": "Lawless Darkness [Vinilo]"
+          },
+          {
+            "rank": 5,
+            "product_id": "B08BWTFMV4",
+            "esci": "E",
+            "score": 0.8539201617240906,
+            "titulo": "KES Estanteria Baño sin Taladro Baldas Pared sin Agujero con Orificio "
+          }
+        ],
+        "mejor_E": {
+          "rank_exacto": 5,
+          "product_id": "B08BWTFMV4"
+        },
+        "ndcg_flat": 0.1487639058405727
+      },
+      "descartado_otras_causas": "es la búsqueda exacta (Flat): el índice no interviene"
+    },
+    {
+      "origen": "datos",
+      "criterio": "automático: judged@10 = 0; temática de los títulos revisada a mano",
+      "consulta": "33633",
+      "texto": "disfraz halloween talla grande hombre",
+      "descripcion": "ninguno de los 10 primeros resultados tiene juicio ESCI: nDCG/Recall/MRR = 0 aunque los títulos tratan del tema",
+      "evidencia": {
+        "judged_at_10": 0.0,
+        "mejor_E": {
+          "rank_exacto": 368,
+          "product_id": "B07GSVQG2R"
+        },
+        "top5_exacto": [
+          {
+            "rank": 1,
+            "product_id": "B07TG2VB9F",
+            "score": 0.8959097862243652,
+            "titulo": "LOLANTA Traje de Hombre de Hago de Oz para Niñas Traje de Hombre de Ho"
+          },
+          {
+            "rank": 2,
+            "product_id": "B07YG1C7D8",
+            "score": 0.8876715898513794,
+            "titulo": "Fossenfeliz Disfraces Medievales Mujer de Bruja Reina, Vestidos de Fie"
+          },
+          {
+            "rank": 3,
+            "product_id": "B07JCK13L4",
+            "score": 0.8831276893615723,
+            "titulo": "WIDMANN-Mad Joker Disfraz, multicolor, (XS) (WDM08039)"
+          },
+          {
+            "rank": 4,
+            "product_id": "B0753RX9VR",
+            "score": 0.8827234506607056,
+            "titulo": "WIDMANN-Disfraz para adultos Malefica, large (03703)"
+          },
+          {
+            "rank": 5,
+            "product_id": "B09H42YXHC",
+            "score": 0.8820047378540039,
+            "titulo": "HONGXUNJIE Halloween Mono de Ladrón de Banco para Carnaval,Disfraz de "
+          }
+        ]
+      },
+      "descartado_otras_causas": "el índice no interviene (Flat) y los juicios disponibles no cubren estos productos"
+    }
+  ],
+  "revision_filtros": {
+    "conclusion": "sin fallo demostrado: el filtro devuelve 10 productos de la marca en cada consulta y los excluidos no son relevantes",
+    "detalle": [
+      {
+        "workload_id": "FILTER-001",
+        "marca": "Einhell",
+        "brand_vacia_con_marca_en_titulo": 0,
+        "marcas_variantes": 0,
+        "mejor_rank_exacto_de_un_excluido": null
+      },
+      {
+        "workload_id": "FILTER-002",
+        "marca": "Apple",
+        "brand_vacia_con_marca_en_titulo": 0,
+        "marcas_variantes": 0,
+        "mejor_rank_exacto_de_un_excluido": null
+      },
+      {
+        "workload_id": "FILTER-003",
+        "marca": "NIKE",
+        "brand_vacia_con_marca_en_titulo": 0,
+        "marcas_variantes": 0,
+        "mejor_rank_exacto_de_un_excluido": null
+      },
+      {
+        "workload_id": "FILTER-004",
+        "marca": "SAMSUNG",
+        "brand_vacia_con_marca_en_titulo": 1,
+        "marcas_variantes": 0,
+        "mejor_rank_exacto_de_un_excluido": {
+          "rank": 3725,
+          "product_id": "B088JZN2G3",
+          "titulo": "HAKUSHA Cable Micro USB, [3M] 5V/3A Carga Rápida Cable Android Durader"
+        }
+      }
+    ]
+  },
+  "comparacion_con_entrega_anterior": {
+    "referencia": "historico",
+    "solape_top10_medio": 1.0,
+    "solape_top10_minimo": 1.0,
+    "consultas_identicas": 12,
+    "duplicados_decisiones_distintas": 0,
+    "duplicados_candidatos_distintos": 0
+  },
+  "entregables": {
+    "resultados_busqueda.csv": {
+      "filas": 120,
+      "consultas": 12,
+      "errores_validacion": []
+    },
+    "resultados_duplicados.csv": {
+      "filas": 14,
+      "errores_validacion": [],
+      "predichas_duplicado": 7
+    }
+  },
+  "colecciones_de_prueba": [
+    "aurum_products_eventos",
+    "aurum_products_fullscan_prueba",
+    "aurum_products_prueba_vacia"
+  ],
+  "formatos_verificados": {
+    "fuente": "datos/README_DATOS.md (leído del archivo) y enunciado (secciones 5 y 6)",
+    "resultados_busqueda.csv": [
+      "evaluation_id",
+      "rank",
+      "product_id",
+      "score"
+    ],
+    "resultados_duplicados.csv": [
+      "incoming_id",
+      "predicted_duplicate",
+      "matched_product_id",
+      "score"
+    ],
+    "metricas_desarrollo.json (claves mínimas)": [
+      "ndcg_at_10",
+      "recall_at_10",
+      "mrr_at_10",
+      "latency_p50_ms",
+      "latency_p95_ms"
+    ]
+  }
+}

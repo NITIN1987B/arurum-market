@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Aurum Market: búsqueda semántica y control de catálogo</title>
+<style>
+  @page { size: A4; margin: 20mm 20mm 20mm 20mm; @bottom-center { content: counter(page) " / " counter(pages); font-family: Arial, sans-serif; font-size: 9pt; color: #555; } }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.6pt; line-height: 1.5; color: #1b1b1b; text-align: justify; }
+  h1 { font-size: 18pt; margin: 0 0 2pt 0; }
+  .sub { color: #555; margin-bottom: 8pt; font-size: 9.5pt; }
+  h2 { font-size: 13pt; margin: 16pt 0 4pt 0; border-bottom: 1px solid #999; padding-bottom: 1.5pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 8pt 0 2pt 0; break-after: avoid; }
+  p { margin: 3pt 0 4pt 0; }
+  ul { margin: 2pt 0 4pt 0; padding-left: 15pt; }
+  li { margin: 1pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt 0; font-size: 9.4pt; break-inside: avoid; text-align: left; }
+  th, td { border: 1px solid #b5b5b5; padding: 3pt 5pt; vertical-align: top; }
+  th { background: #eceff3; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tr.f td { background: #f1f7ee; font-weight: 600; }
+  caption { caption-side: top; text-align: left; font-weight: 600; font-size: 8.8pt; padding-bottom: 2pt; }
+  figure { margin: 6pt 0; text-align: center; break-inside: avoid; }
+  figcaption { font-size: 8.5pt; color: #444; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f2f2f2; padding: 0 2pt; }
+  .nota { background: #f7f4ea; border-left: 3px solid #c9a227; padding: 3pt 7pt; margin: 5pt 0; font-size: 9pt; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Aurum Market: búsqueda semántica y control de catálogo</h1>
+<div class="sub"><strong>Alumno: Nitin BABANI BABANI</strong></div>
+<div class="sub">Evaluación · Bases de Datos Vectoriales. Informe técnico final. Todas las cifras proceden de <code>resultados/</code> y de la ejecución final del repositorio.</div>
+
+<h2>1. Objetivo y descripción del problema</h2>
+<p>Aurum Market necesita un motor de descubrimiento para un catálogo de 15.000 productos en español, aportados por vendedores distintos. La búsqueda literal falla cuando la persona describe una necesidad sin usar las palabras del título, y las nuevas fichas llegan con títulos reordenados o marcas omitidas, de modo que algunos productos se publican varias veces. El sistema debe resolver dos recorridos: <em>descubrimiento semántico</em> (top-<em>k</em> ordenado, con filtro opcional de marca ejecutado por la base de datos) y <em>control de altas</em> (recuperar el producto más parecido y decidir si hay un duplicado). Quedan fuera un RAG y cualquier LLM en tiempo de ejecución.</p>
+<p>La pregunta que guía el trabajo es qué decisiones convierten un conjunto de embeddings en un servicio fiable, mantenible y medible. Por ello la evaluación separa tres capas: la representación (el vecino exacto ya es bueno o malo), el índice (el ANN pierde vecinos que el oráculo exacto recupera) y los datos o filtros. La solución usa <code>multilingual-e5-small</code>, FAISS como oráculo exacto y Qdrant como base vectorial, con el SDK nativo.</p>
+
+<h2>2. Arquitectura y flujo completo del sistema</h2>
+<figure>
+<svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="11">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+  <g stroke="#555" stroke-width="1.2" fill="none" marker-end="url(#a)">
+    <path d="M118,48 H148"/><path d="M268,48 H298"/><path d="M418,48 H448"/><path d="M568,48 H598"/>
+    <path d="M358,66 V102"/><path d="M508,66 V102"/><path d="M358,142 H300"/><path d="M508,142 H590"/>
+    <path d="M358,182 V198"/><path d="M508,182 V198"/><path d="M658,66 V102"/><path d="M658,142 V198" stroke-dasharray="4 3"/>
+  </g>
+  <g stroke="#6b7a90" stroke-width="1.2" fill="#eef2f7">
+    <rect x="8" y="26" width="110" height="44" rx="5"/><rect x="148" y="26" width="120" height="44" rx="5"/>
+    <rect x="298" y="26" width="120" height="44" rx="5"/><rect x="448" y="26" width="120" height="44" rx="5"/>
+    <rect x="598" y="26" width="150" height="44" rx="5"/>
+  </g>
+  <g stroke="#5b8a5f" stroke-width="1.2" fill="#eef7ee">
+    <rect x="298" y="104" width="120" height="76" rx="5"/><rect x="448" y="104" width="120" height="76" rx="5"/>
+    <rect x="590" y="104" width="160" height="76" rx="5"/>
+  </g>
+  <g stroke="#b08a2a" stroke-width="1.2" fill="#fbf4e2">
+    <rect x="170" y="122" width="130" height="40" rx="5"/><rect x="298" y="200" width="120" height="38" rx="5"/>
+    <rect x="448" y="200" width="120" height="38" rx="5"/><rect x="590" y="200" width="160" height="38" rx="5"/>
+  </g>
+  <g text-anchor="middle" fill="#1b1b1b">
+    <text x="63" y="45">datos/*.csv</text><text x="63" y="60" font-size="9.5">+ manifest</text>
+    <text x="208" y="45">data.py</text><text x="208" y="60" font-size="9.5">validación y saneado</text>
+    <text x="358" y="45">embeddings.py</text><text x="358" y="60" font-size="9.5">e5-small, 384, norm.</text>
+    <text x="508" y="45">ingest.py</text><text x="508" y="60" font-size="9.5">lotes 256, upsert</text>
+    <text x="673" y="45">config.toml</text><text x="673" y="60" font-size="9.5">configuración fijada</text>
+    <text x="358" y="125">Qdrant 1.20.3</text><text x="358" y="140" font-size="9.5">aurum_products</text><text x="358" y="154" font-size="9.5">Cosine · HNSW m=16</text><text x="358" y="168" font-size="9.5">ef_construct=100</text>
+    <text x="508" y="125">search.py</text><text x="508" y="140" font-size="9.5">top-k, filtro de marca</text><text x="508" y="154" font-size="9.5">duplicates.py</text><text x="508" y="168" font-size="9.5">(top-5 + umbral)</text>
+    <text x="670" y="125">pipeline.py + evaluation.py</text><text x="670" y="140" font-size="9.5">nDCG, Recall, MRR</text><text x="670" y="154" font-size="9.5">ANN@10, latencias</text><text x="670" y="168" font-size="9.5">validación de CSV</text>
+    <text x="235" y="140" font-size="10">FAISS Flat</text><text x="235" y="153" font-size="9">oráculo exacto</text>
+    <text x="358" y="223" font-size="9.5">aurum_products_eventos</text>
+    <text x="508" y="215">CLI <tspan font-weight="bold">aurum</tspan></text><text x="508" y="229" font-size="9.5">7 comandos</text>
+    <text x="670" y="215">resultados/*.csv</text><text x="670" y="229" font-size="9.5">metricas_desarrollo.json</text>
+  </g>
+</svg>
+<figcaption>Figura 1. Arquitectura real. <code>events.py</code> aplica los 24 eventos sobre una colección independiente (<code>aurum_products_eventos</code>), nunca sobre la referencia. La CLI orquesta todos los módulos.</figcaption>
+</figure>
+<p>El flujo es lineal: (1) <code>data.py</code> valida el catálogo contra el manifiesto; (2) <code>embeddings.py</code> codifica el texto y guarda una caché validada por IDs, huella de los textos, modelo y longitud máxima; (3) <code>ingest.py</code> hace <em>upsert</em> por lotes en Qdrant; (4) <code>search.py</code> y <code>duplicates.py</code> consultan la base; (5) <code>pipeline.py</code> compara contra FAISS Flat, calcula métricas y escribe los entregables. El comando único <code>aurum evaluar</code> regenera todas las métricas y los CSV; <code>config.toml</code> se lee, se contrasta con la configuración efectiva del servidor y nunca se escribe en la evaluación. Hay 68 pruebas automáticas (IDs, lotes, filtros, mutaciones, métricas con resultados conocidos y formato de CSV), ejecutadas con Qdrant en memoria.</p>
+
+<h2>3. Datos, preprocesamiento y comparación de representaciones</h2>
+<p>El catálogo (15.000 productos, derivados del Shopping Queries Dataset de Amazon Science, Apache-2.0) se validó con el manifiesto: columnas, recuento, unicidad de <code>record_id</code> y <code>product_id</code>, y <code>record_id</code> = UUIDv5 de <code>product_id</code>. Faltan 658 marcas y 5.609 colores, que se almacenan como <code>null</code> (nunca como cadena vacía o <code>NaN</code>); todos los productos están activos. El ID del punto en Qdrant es <code>record_id</code> y el <em>payload</em> conserva las nueve columnas originales.</p>
+<p>El modelo es <code>intfloat/multilingual-e5-small</code> (384 dimensiones) con los prefijos que exige E5 (<code>passage: </code> para catálogo y altas, <code>query: </code> para consultas) y embeddings normalizados. Con vectores unitarios, el coseno coincide con el producto escalar y el score devuelto, tanto en FAISS (<code>IndexFlatIP</code>) como en Qdrant (<code>Cosine</code>), es una <em>similitud</em>: mayor es mejor. Los scores de ambos motores no se tratan como distancias.</p>
+<h3>Comparación de representaciones (desarrollo)</h3>
+<p>Se contrastó la columna <code>text</code> (título, marca, color y características) con una representación basada solo en <code>title</code>, manteniendo el modelo, los prefijos, la normalización y FAISS Flat sobre los 15.000 productos y las 8 consultas de desarrollo. Los embeddings de <code>text</code> se reutilizaron; los de <code>title</code> se generaron para el experimento.</p>
+<table>
+<caption>Tabla 1. Representación del catálogo (búsqueda exacta, 8 consultas de desarrollo)</caption>
+<tr><th>Representación</th><th class="n">nDCG@10</th><th class="n">Recall@10</th><th class="n">MRR@10</th><th class="n">judged@10</th><th class="n">nDCG cond.</th><th>Generación (CUDA)</th></tr>
+<tr class="f"><td><code>text</code> (final)</td><td class="n">0,5333</td><td class="n">0,2051</td><td class="n">0,7125</td><td class="n">0,55</td><td class="n">0,593</td><td>72,83 s (medición anterior, no repetida)</td></tr>
+<tr><td>solo <code>title</code></td><td class="n">0,4395</td><td class="n">0,1625</td><td class="n">0,6250</td><td class="n">0,45</td><td class="n">0,468</td><td>13,6 s (medido en el experimento)</td></tr>
+</table>
+<p>Las definiciones son fijas en todos los experimentos: nDCG con ganancia lineal (Exact = 3, Substitute = 2, Complement = 1, Irrelevant = 0) y descuento 1/log₂(<em>i</em>+1), con IDCG calculado con los juicios de cada consulta; Recall@10 y MRR@10 consideran relevantes <em>Exact</em> y <em>Substitute</em>, y el denominador de Recall es el total de ambos tipos. Los productos sin juicio puntúan 0, por lo que se informa <code>judged@10</code> (fracción juzgada del top 10) y un nDCG condensado (solo productos juzgados) como análisis de sensibilidad.</p>
+<p>La representación solo con título empeora las tres métricas y ninguna consulta mejora (nDCG por consulta, <code>text</code> → <code>title</code>: 13357, 0,628 → 0,444; 31224, 0,437 → 0,229; 38249, 0,149 → 0). El solape medio del top 10 entre ambas es 0,48. Por ejemplo, en «base tapizada 160x200 sin patas», <code>title</code> introduce tubos de goteo y cortinas que solo comparten la palabra «sin», mientras que <code>text</code> recupera bases tapizadas; la marca y las características aportan contexto de categoría. Como el 45–55 % de los resultados carece de juicio, parte de la diferencia puede deberse a cobertura, pero el nDCG condensado la confirma. <strong>Se mantiene <code>text</code></strong>; la menor velocidad de generación (≈5×) es un coste único que no compensa.</p>
+<p class="nota">La comparación se limita a dos textos con un único modelo; no se probaron otros modelos de embeddings ni la eliminación de prefijos.</p>
+
+<h2>4. Almacenamiento vectorial, FAISS, Qdrant y configuración HNSW</h2>
+<p>La colección <code>aurum_products</code> usa 384 dimensiones, distancia coseno, HNSW con <code>m</code> = 16 y <code>ef_construct</code> = 100, índice <em>keyword</em> en <code>brand</code>, <code>indexing_threshold</code> = 1000 KB y <code>full_scan_threshold</code> = 10 KB. La ingesta usa lotes de 256 con <code>wait=True</code>; dos ingestas completas dejan 15.000 puntos (3,2 s la primera, 10,8 s la segunda, con los embeddings en caché). La colección persiste en un volumen Docker y los recuentos y el contenido se verificaron tras reiniciar el servidor. Antes de aceptar consultas se comprueba el recuento exacto y el estado <code>green</code>.</p>
+<h3>Decisión clave: el umbral de barrido completo</h3>
+<p>Con el valor por defecto (<code>full_scan_threshold</code> = 10.000 KB) los segmentos del catálogo (152–4.352 vectores) se buscan de forma exacta por segmento, de modo que ANN@10 es 1,0 con cualquier <code>hnsw_ef</code> y el parámetro no tiene efecto: el índice no se estaba evaluando. Con 10 KB se usa el grafo. La primera versión de los entregables se generó con la búsqueda exacta por segmento; después se unificó la configuración (<code>full_scan_threshold</code> = 10 KB, <code>hnsw_ef</code> = 128) y se aplicó a la colección final sin borrar datos. Los CSV ciegos se regeneraron sin recalibrar con ellos: el top 10 coincide al 100 % con el anterior en las 12 consultas y las decisiones de duplicados no cambian. En la colección final, 5 de 6 segmentos están indexados (14.848 de 15.000 vectores; el sexto, de 152 vectores, permanece plano).</p>
+<p>La fidelidad se mide contra el oráculo exacto (<code>IndexFlatIP</code>) sobre las 8 consultas de desarrollo (ANN@10: coincidencia de IDs con el top 10 exacto). Separa la pérdida del índice del error del modelo, porque el oráculo comparte representación con el ANN.</p>
+<table>
+<caption>Tabla 2. Fidelidad ANN@10 frente a <code>hnsw_ef</code> (Qdrant, colección final, 8 consultas de desarrollo)</caption>
+<tr><th><code>hnsw_ef</code></th><th class="n">1</th><th class="n">4</th><th class="n">16</th><th class="n">32</th><th class="n">64</th><th class="n">128</th><th class="n">256</th><th>Exacta</th></tr>
+<tr><td>ANN@10</td><td class="n">0,825</td><td class="n">0,825</td><td class="n">0,950</td><td class="n">0,962</td><td class="n">0,988</td><td class="n">1,000</td><td class="n">1,000</td><td>1,000</td></tr>
+</table>
+<figure><svg viewBox="0 0 620 190" width="85%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="11"><line x1="50" y1="20" x2="50" y2="140" stroke="#777"/><line x1="50" y1="140" x2="570" y2="140" stroke="#777"/><line x1="50" y1="140" x2="570" y2="140" stroke="#ddd"/><text x="44" y="144" text-anchor="end">0.80</text><line x1="50" y1="110" x2="570" y2="110" stroke="#ddd"/><text x="44" y="114" text-anchor="end">0.85</text><line x1="50" y1="80" x2="570" y2="80" stroke="#ddd"/><text x="44" y="84" text-anchor="end">0.90</text><line x1="50" y1="50" x2="570" y2="50" stroke="#ddd"/><text x="44" y="54" text-anchor="end">0.95</text><line x1="50" y1="20" x2="570" y2="20" stroke="#ddd"/><text x="44" y="24" text-anchor="end">1.00</text><polyline points="50,125 137,125 223,50 310,43 397,27 483,20 570,20" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="50" cy="125" r="3.5" fill="#2b6cb0"/><text x="50" y="156" text-anchor="middle">1</text><text x="58" y="117" text-anchor="start" font-size="10">0.825</text><circle cx="137" cy="125" r="3.5" fill="#2b6cb0"/><text x="137" y="156" text-anchor="middle">4</text><text x="137" y="118" text-anchor="middle" font-size="10">0.825</text><circle cx="223" cy="50" r="3.5" fill="#2b6cb0"/><text x="223" y="156" text-anchor="middle">16</text><text x="223" y="43" text-anchor="middle" font-size="10">0.950</text><circle cx="310" cy="43" r="3.5" fill="#2b6cb0"/><text x="310" y="156" text-anchor="middle">32</text><text x="310" y="36" text-anchor="middle" font-size="10">0.962</text><circle cx="397" cy="27" r="3.5" fill="#2b6cb0"/><text x="397" y="156" text-anchor="middle">64</text><text x="397" y="20" text-anchor="middle" font-size="10">0.988</text><circle cx="483" cy="20" r="3.5" fill="#2b6cb0"/><text x="483" y="156" text-anchor="middle">128</text><text x="483" y="13" text-anchor="middle" font-size="10">1.000</text><circle cx="570" cy="20" r="3.5" fill="#2b6cb0"/><text x="570" y="156" text-anchor="middle">256</text><text x="570" y="13" text-anchor="middle" font-size="10">1.000</text><text x="310.0" y="174" text-anchor="middle">hnsw_ef (escala por posición)</text><text x="12" y="80.0" transform="rotate(-90 12 80.0)" text-anchor="middle">ANN@10</text></svg><figcaption>Figura 2. ANN@10 frente a <code>hnsw_ef</code> en la colección final (mismos datos que la Tabla 2). El grafo está activo: la fidelidad cae por debajo de 1 con <code>ef</code> bajo y solo recupera el oráculo con <code>ef</code> ≥ 128.</figcaption></figure>
+<p>Se elige <code>hnsw_ef</code> = 128, el menor candidato (32, 64, 128, 256) con ANN@10 = 1,0 en desarrollo; el criterio no usa latencia. Para contrastar con una implementación en memoria, FAISS HNSW (M = 16, efConstruction = 100) alcanzó ANN@10 de 0,8375 (efSearch = 10) y 0,875 (efSearch = 32 y 64) sobre el catálogo completo, con una caída fuerte en la consulta 38249 (0,2), lo que ilustra el control que se pierde al delegar el algoritmo: Qdrant oculta detalles como la selección entre barrido y grafo por segmento, que hubo que descubrir y verificar con la telemetría del servidor. El grafo no es determinista al reconstruirse; por eso, tras generar los entregables finales, no se reingesta la colección de referencia.</p>
+
+<h2>5. Evaluación de búsqueda semántica, filtros, métricas y latencias</h2>
+<p>La Tabla 3 resume las ocho consultas de desarrollo sobre el catálogo completo. Todos los valores de esta sección son de <strong>desarrollo</strong>; para las 12 consultas ciegas solo se entregan IDs, sin métricas, porque no hay etiquetas visibles.</p>
+<table>
+<caption>Tabla 3. Calidad y latencia (desarrollo, 8 consultas, top-10)</caption>
+<tr><th>Configuración</th><th class="n">nDCG@10</th><th class="n">Recall@10</th><th class="n">MRR@10</th><th class="n">ANN@10</th><th class="n">p50 (ms)</th><th class="n">p95 (ms)</th></tr>
+<tr><td>FAISS Flat (exacto, en proceso)</td><td class="n">0,5333</td><td class="n">0,2051</td><td class="n">0,7125</td><td class="n">1,000</td><td class="n">0,94</td><td class="n">1,04</td></tr>
+<tr><td>Qdrant, búsqueda exacta</td><td class="n">0,5333</td><td class="n">0,2051</td><td class="n">0,7125</td><td class="n">1,000</td><td class="n">3,02</td><td class="n">3,49</td></tr>
+<tr><td>Qdrant, <code>hnsw_ef</code> = 32</td><td class="n">0,5352</td><td class="n">0,2051</td><td class="n">0,7188</td><td class="n">0,962</td><td class="n">2,34</td><td class="n">3,20</td></tr>
+<tr><td>Qdrant, <code>hnsw_ef</code> = 64</td><td class="n">0,5333</td><td class="n">0,2051</td><td class="n">0,7125</td><td class="n">0,988</td><td class="n">3,09</td><td class="n">3,65</td></tr>
+<tr class="f"><td>Qdrant, <code>hnsw_ef</code> = 128 (final)</td><td class="n">0,5333</td><td class="n">0,2051</td><td class="n">0,7125</td><td class="n">1,000</td><td class="n">2,68</td><td class="n">3,30</td></tr>
+<tr><td>Qdrant, <code>hnsw_ef</code> = 256</td><td class="n">0,5333</td><td class="n">0,2051</td><td class="n">0,7125</td><td class="n">1,000</td><td class="n">3,15</td><td class="n">3,66</td></tr>
+</table>
+<p><strong>Interpretación.</strong> La calidad del ranking depende de la representación y, cuando la búsqueda es aproximada, también del índice: la representación fija el techo (lo que el oráculo exacto puede recuperar) y el índice solo puede acercarse a él según <code>hnsw_ef</code>. Con <code>hnsw_ef</code> ≥ 64 las métricas son idénticas a las del oráculo exacto, y las diferencias a <code>ef</code> = 32 (+0,002 nDCG) son vecinos intercambiados en unas pocas consultas, no una mejora real. En esta colección, con <code>ef</code> bajo (1–16) el índice sí degrada la fidelidad (Tabla 2). Recall@10 es bajo por construcción: hay más de diez productos relevantes por consulta, con un techo medio de 0,519. Un 45 % del top 10 carece de juicio (<code>judged@10</code> = 0,55), de modo que las métricas son una cota inferior; el nDCG condensado es 0,593. Por consulta (Flat), nDCG@10 oscila entre 0 (33633) y 1,0 (61533).</p>
+<p><strong>Latencias.</strong> Entorno: WSL2, 12 CPU, RTX 2060 (solo para embeddings), Qdrant 1.20.3 en Docker por REST local, FAISS con un hilo. Cada configuración se midió con 3 rondas de calentamiento y 200 búsquedas individuales (25 rondas × 8 consultas), sin incluir la codificación de la consulta. Las cifras describen esta ejecución; no sirven para ordenar motores, porque Qdrant incluye la sobrecarga HTTP y FAISS corre en proceso. Entre ejecuciones varían unas décimas de milisegundo.</p>
+<p><strong>Filtros.</strong> Las cuatro consultas filtradas (Einhell, Apple, NIKE, SAMSUNG) devuelven 10 resultados, todos de la marca pedida. El filtro es un <code>Filter</code> de <code>query_points</code> sobre el índice <em>keyword</em> de <code>brand</code>, por lo que forma parte de la consulta y no es un postfiltrado. El filtro por igualdad exacta es sensible a mayúsculas, y los productos sin marca nunca satisfacen un filtro; se revisaron los excluidos: solo uno (un cable con «Samsung» en el título y marca vacía, en el puesto exacto 3.725) y no constituye un fallo demostrado. Los casos de colección vacía, colección inexistente, filtro sin resultados y servidor no disponible tienen tratamiento explícito y prueba automática.</p>
+
+<h2>6. Detección de duplicados y calibración del umbral</h2>
+<p>Para cada alta se codifica su texto (prefijo <code>passage: </code>), se piden a Qdrant los 5 candidatos más cercanos y se aplica una regla. Se compararon cuatro (solo similitud; similitud y marca compatible; similitud y similitud léxica del título; ambas), con un umbral calibrado únicamente con <code>altas_desarrollo.csv</code> (14 casos: 7 duplicados y 7 no duplicados), sin mirar las altas de evaluación. Una marca ausente no penaliza. Una predicción positiva siempre devuelve el <code>product_id</code> del candidato.</p>
+<table>
+<caption>Tabla 4. Duplicados en desarrollo (umbral 0,912363)</caption>
+<tr><th>Regla</th><th class="n">TP</th><th class="n">FP</th><th class="n">TN</th><th class="n">FN</th><th class="n">Precisión</th><th class="n">Recall</th><th class="n">F1</th><th class="n"><code>product_id</code> correcto</th></tr>
+<tr class="f"><td>Solo similitud (elegida)</td><td class="n">7</td><td class="n">0</td><td class="n">7</td><td class="n">0</td><td class="n">1,0</td><td class="n">1,0</td><td class="n">1,0</td><td class="n">7/7</td></tr>
+<tr><td>Con marca, con léxica, con ambas</td><td class="n">7</td><td class="n">0</td><td class="n">7</td><td class="n">0</td><td class="n">1,0</td><td class="n">1,0</td><td class="n">1,0</td><td class="n">7/7</td></tr>
+</table>
+<p>Las cuatro reglas empatan, por lo que se elige la más simple. El score del primer candidato separa los casos: duplicados entre 0,9319 y 0,9908, no duplicados entre 0,8758 y 0,8927; el umbral 0,912363 queda en el hueco. La separación perfecta debe leerse con cautela: los negativos son productos sintéticos sin vecinos cercanos en el catálogo y no hay «casi duplicados», de modo que el umbral es una estimación con 14 casos y no una garantía. En el entorno real, un falso positivo bloquea una publicación legítima (coste de revisión y fricción con el vendedor), mientras que un falso negativo publica un duplicado y ensucia el catálogo y la búsqueda; con el margen observado, subir el umbral reduce los primeros a costa de los segundos. No hay falsos positivos ni negativos en desarrollo que analizar, y no se inventan.</p>
+<p><strong>Predicciones ciegas.</strong> <code>resultados_duplicados.csv</code> contiene 14 decisiones (7 positivas, todas con candidato). No se calcula ninguna métrica sobre ellas. Seis de los siete candidatos positivos son productos que el flujo de eventos elimina, porque las predicciones se generaron contra el catálogo original, no tras los 24 eventos.</p>
+
+<h2>7. Eventos, persistencia e idempotencia</h2>
+<p>Los 24 eventos (8 altas, 8 actualizaciones y 8 eliminaciones; las operaciones son <code>UPSERT</code> y <code>DELETE</code>) se aplican por <code>sequence</code> sobre <code>aurum_products_eventos</code>, restablecida desde el catálogo original, con la misma configuración que la colección final. Una alta se distingue de una actualización según exista su <code>record_id</code> en el catálogo original; solo se generan embeddings para los 16 <code>UPSERT</code> necesarios. La referencia <code>aurum_products</code> no se toca.</p>
+<table>
+<caption>Tabla 5. Comprobaciones tras dos ejecuciones de los 24 eventos</caption>
+<tr><th>Comprobación</th><th>Resultado</th></tr>
+<tr><td>Recuento final (15.000 − 8 bajas + 8 altas)</td><td>15.000 en ambas pasadas</td></tr>
+<tr><td>Estado idéntico entre la 1.ª y la 2.ª ejecución (IDs, payloads y vectores)</td><td>Sí</td></tr>
+<tr><td>Estado igual al esperado, calculado de forma independiente a partir del catálogo y los eventos (IDs y metadatos)</td><td>Sí</td></tr>
+<tr><td>Vectores de los puntos afectados y de 300 no afectados frente a los esperados</td><td>Sí (diferencia máxima 0,0); los esperados se obtienen con el mismo modelo de embeddings</td></tr>
+<tr><td>Bajas ausentes y altas presentes</td><td>Sí</td></tr>
+<tr><td>Colección original intacta</td><td>Sí (15.000)</td></tr>
+</table>
+<p>La visibilidad se midió con lecturas por ID y con consultas vectoriales, con escritura confirmada (<code>wait=True</code>) y reintentos con espera: actualización 3,6 ms por ID y 7,1 ms por búsqueda (primera posición); baja 2,1 y 3,6 ms (ausente del top 10); alta 2,6 y 5,4 ms (primera posición). Todas las operaciones fueron visibles en el primer intento. No se observó ningún caso de inconsistencia entre escritura y lectura, por lo que no hay fallo de persistencia que atribuir; con una sola máquina y <code>wait=True</code> esta prueba no mide consistencia eventual en un clúster.</p>
+<p>La ingesta del catálogo es idempotente porque el ID del punto es determinista (<code>record_id</code>) y la escritura es un <em>upsert</em>. La limpieza está desactivada por defecto: <code>aurum limpiar</code> exige <code>--confirmar</code>, solo acepta colecciones con prefijo <code>aurum_</code> y protege la de referencia con una opción adicional.</p>
+
+<h2>8. Análisis de fallos y limitaciones</h2>
+<table>
+<caption>Tabla 6. Fallos representativos y capa de origen (desarrollo)</caption>
+<tr><th>Origen</th><th>Consulta</th><th>Evidencia</th></tr>
+<tr><td>Índice</td><td>38249 «estantes sin taladro habitacion»</td><td>FAISS HNSW (efSearch = 64) da ANN@10 = 0,2 y pierde 8 de los 10 vecinos del oráculo exacto; se recupera con efSearch = 256.</td></tr>
+<tr><td>Índice</td><td>todas, <code>hnsw_ef</code> = 1</td><td>Qdrant pierde 14 vecinos exactos (ANN@10 = 0,825); con <code>hnsw_ef</code> = 128 no pierde ninguno. La búsqueda exacta de la misma colección da 1,0.</td></tr>
+<tr><td>Representación</td><td>18868 «botines marrones mujer tacon medio»</td><td>El oráculo exacto coloca en el puesto 5 un botín plateado de tacón bajo (<em>Irrelevant</em>) por encima de 6 productos <em>Exact</em> (p. ej. botines chelsea marrones, puesto 6). El índice no interviene.</td></tr>
+<tr><td>Representación</td><td>38249</td><td>Los cuatro primeros del oráculo exacto (libro de cocina, un disco, «Máscaras sin nombre», un vinilo) coinciden en «sin» y son ajenos al tema; el primer <em>Exact</em> es el quinto.</td></tr>
+<tr><td>Datos</td><td>33633</td><td><code>judged@10</code> = 0: ninguno de los 10 primeros tiene juicio y el primer <em>Exact</em> está en el puesto 368. Los títulos tratan del tema (disfraces), por lo que nDCG = 0 refleja la cobertura de juicios, no solo la calidad.</td></tr>
+<tr><td>Filtros</td><td>SAMSUNG</td><td>Sin fallo demostrado: el único excluido relevante es un cable en el puesto exacto 3.725.</td></tr>
+</table>
+<p>La consulta 38249 combina dos causas independientes: el modelo ya acerca «sin taladro» a títulos con «sin» (representación) y el HNSW pierde además parte de ese vecindario a <code>ef</code> bajo (índice). Subir <code>hnsw_ef</code> corrige solo la segunda.</p>
+<h3>Limitaciones</h3>
+<ul>
+<li><strong>Tamaño de la evidencia.</strong> Solo hay 8 consultas y 14 altas de desarrollo; las métricas y el umbral son estimaciones. El techo de Recall@10 limita su lectura.</li>
+<li><strong>Baseline.</strong> El contraste es contra el oráculo exacto (FAISS Flat); no se implementó un baseline léxico (p. ej. BM25), de modo que no se cuantifica la ganancia del sistema denso frente a la búsqueda literal.</li>
+<li><strong>Representación.</strong> Solo se comparan dos textos con un modelo; no se evaluaron otros modelos ni la ausencia de prefijos.</li>
+<li><strong>Juicios incompletos.</strong> Los productos sin juicio puntúan 0; el 45 % del top 10 carece de juicio, y las métricas subestiman la calidad.</li>
+<li><strong>Duplicados.</strong> Negativos sintéticos; sin casos difíciles que pongan a prueba el umbral.</li>
+<li><strong>Latencias.</strong> Una sola máquina y un solo cliente; no extrapolables a producción ni comparables entre FAISS y Qdrant.</li>
+<li><strong>Determinismo.</strong> El grafo HNSW cambia al reconstruirse y las cifras de ANN a <code>ef</code> bajo varían unas centésimas entre ingestas. Los entregables ciegos se regeneraron varias veces: tras unificar la configuración, dos ejecuciones consecutivas de <code>aurum evaluar</code> sobre la misma colección, sin reingestar, produjeron CSV con el mismo hash, y una ejecución sobre una colección nueva (con otro grafo) dio un top 10 idéntico al anterior en las 12 consultas. Esto muestra estabilidad en estas consultas, no una garantía de determinismo.</li>
+<li><strong>Entregas ciegas.</strong> Se generaron sobre el catálogo original y no reflejan el estado tras los eventos; no hay métricas ciegas.</li>
+<li><strong>Escala.</strong> Con un catálogo mayor habría que recalibrar <code>indexing_threshold</code>, <code>hnsw_ef</code> y el umbral de barrido, y valorar cuantización o réplicas; no se han probado.</li>
+</ul>
+
+<h2>9. Conclusiones y reproducibilidad</h2>
+<p><strong>Decisión recomendada.</strong> Para Aurum Market se recomienda <code>multilingual-e5-small</code> sobre el texto completo, Qdrant con HNSW (m = 16, ef_construct = 100), <code>full_scan_threshold</code> = 10 KB y <code>hnsw_ef</code> = 128, filtro de marca nativo con índice <em>keyword</em>, y una regla de duplicados por similitud con umbral 0,912363. En desarrollo esta configuración iguala al oráculo exacto (ANN@10 = 1,0) con nDCG@10 = 0,533, Recall@10 = 0,205 y MRR@10 = 0,713, con latencias p50/p95 de 2,7/3,3 ms en esta máquina. Los resultados muestran que la calidad está limitada por la representación (consultas 18868 y 38249) y por la cobertura de juicios (33633), no por el índice, siempre que <code>hnsw_ef</code> no sea bajo; la configuración por defecto del motor habría ocultado esa distinción al forzar una búsqueda exacta.</p>
+<p><strong>Siguientes pasos</strong> (no realizados): un baseline léxico, otros modelos de embeddings, más casos de duplicados difíciles, y medir la consistencia con un clúster antes de crecer.</p>
+<h3>Reproducibilidad</h3>
+<p>Requisitos: Linux/WSL2, Python 3.12, <code>uv</code> y Docker (GPU CUDA opcional). Recorrido principal:</p>
+<table>
+<tr><th>Paso</th><th>Comando</th></tr>
+<tr><td>Preparar entorno</td><td><code>uv sync</code></td></tr>
+<tr><td>Levantar Qdrant (127.0.0.1:6333, volumen persistente)</td><td><code>docker compose up -d</code></td></tr>
+<tr><td>Ingerir (idempotente)</td><td><code>uv run aurum ingesta</code></td></tr>
+<tr><td>Evaluar (métricas, CSV, validación)</td><td><code>uv run aurum evaluar</code></td></tr>
+<tr><td>Limpiar (explícito, solo colecciones <code>aurum_*</code>)</td><td><code>uv run aurum limpiar --coleccion aurum_X --confirmar</code></td></tr>
+<tr><td>Pruebas (68)</td><td><code>uv run pytest</code></td></tr>
+</table>
+<p>La generación de los embeddings de <code>text</code> con CUDA tardó 72,83 s (medición anterior). Las dos ejecuciones sucesivas de <code>evaluar</code> sin reingestar producen CSV con el mismo hash. No hay credenciales en el repositorio (<code>.env.example</code> solo define <code>QDRANT_URL</code>) y los datos reservados del profesorado quedan fuera mediante <code>.gitignore</code>. La configuración final está en <code>config.toml</code>; los resultados, en <code>resultados/</code>.</p>
+
+</body>
+</html>

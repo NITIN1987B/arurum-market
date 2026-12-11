@@ -1,0 +1,582 @@
+{
+  "configuracion": {
+    "coleccion_pruebas": "aurum_products_eventos",
+    "coleccion_original": "aurum_products",
+    "eventos": 24,
+    "altas": 8,
+    "actualizaciones": 8,
+    "eliminaciones": 8,
+    "wait": true,
+    "clasificacion": "alta/actualización según exista el record_id en el catálogo original",
+    "estado_esperado": "calculado con CSV crudos y un diccionario, sin usar events.py ni data.py"
+  },
+  "base": {
+    "puntos": 15000,
+    "lotes": 59,
+    "segundos": 3.8839636959992276,
+    "puntos_ajenos_borrados": 8,
+    "segundos_totales": 4.077063533999535,
+    "recuento_exacto": 15000
+  },
+  "embeddings_eventos": {
+    "codificados": 16,
+    "reutilizados": 0,
+    "segundos": 0.5603244309995716
+  },
+  "visibilidad_antes": {
+    "alta_por_id": false,
+    "alta_en_busqueda": null,
+    "actualizacion_titulo": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro (Black/White 011), S",
+    "eliminacion_por_id": true,
+    "eliminacion_posicion_con_su_vector": 1
+  },
+  "visibilidad": {
+    "actualizacion": {
+      "sequence": 1,
+      "record_id": "e1a0e559-6a49-5be5-b617-ec8a4899e975",
+      "por_id": {
+        "visible": true,
+        "intentos": 1,
+        "ms": 3.6345150001579896
+      },
+      "por_busqueda": {
+        "visible": true,
+        "intentos": 1,
+        "ms": 7.082119000187959,
+        "posicion_en_top10": 1
+      }
+    },
+    "eliminacion": {
+      "sequence": 9,
+      "record_id": "096e4fea-09d7-54de-b2a4-3e11a4007cfc",
+      "por_id": {
+        "visible": true,
+        "intentos": 1,
+        "ms": 2.088243000798684
+      },
+      "por_busqueda": {
+        "visible": true,
+        "intentos": 1,
+        "ms": 3.5593140000855783,
+        "posicion_en_top10": null
+      }
+    },
+    "alta": {
+      "sequence": 17,
+      "record_id": "b3eb4062-44fd-5e1a-bbdf-1d5357452d74",
+      "por_id": {
+        "visible": true,
+        "intentos": 1,
+        "ms": 2.605789999506669
+      },
+      "por_busqueda": {
+        "visible": true,
+        "intentos": 1,
+        "ms": 5.363316000511986,
+        "posicion_en_top10": 1
+      }
+    }
+  },
+  "ejecuciones": [
+    {
+      "ejecucion": 1,
+      "segundos_totales": 0.20869971200045256,
+      "ms_por_evento": {
+        "min": 3.2086750006783404,
+        "mediana": 4.894061000413785,
+        "max": 14.21742999991693
+      },
+      "recuento_exacto": 15000,
+      "huella_payloads": "996be4b08a55e4d1f6e7dd644a1b0c3a673c4e34f6624d0e9b165a3817384577",
+      "eventos": [
+        {
+          "sequence": 1,
+          "event_id": "EVT-001",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "e1a0e559-6a49-5be5-b617-ec8a4899e975",
+          "product_id": "B000G3T55M",
+          "ms": 5.903846000364865
+        },
+        {
+          "sequence": 2,
+          "event_id": "EVT-002",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "0df8a596-0bc2-5deb-bc84-69b63972f975",
+          "product_id": "B07NV4L2W5",
+          "ms": 6.314449999990757
+        },
+        {
+          "sequence": 3,
+          "event_id": "EVT-003",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "f5726a4e-1d31-5c25-b109-2f3fb8aa6567",
+          "product_id": "B00BEFAR80",
+          "ms": 7.132388999707473
+        },
+        {
+          "sequence": 4,
+          "event_id": "EVT-004",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "35c0c946-4061-50f6-a672-96e62991f53b",
+          "product_id": "B076HKFZ8N",
+          "ms": 4.912790000162204
+        },
+        {
+          "sequence": 5,
+          "event_id": "EVT-005",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "7b2d843d-0607-54a8-863f-934716fda42e",
+          "product_id": "B07JYHSK27",
+          "ms": 6.110336000347161
+        },
+        {
+          "sequence": 6,
+          "event_id": "EVT-006",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "e28de4d9-bb45-5a32-b163-4484c54f5bcf",
+          "product_id": "B07N379P73",
+          "ms": 8.469207999951323
+        },
+        {
+          "sequence": 7,
+          "event_id": "EVT-007",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "1666e8ac-f215-5cbb-90be-e04feeff44a8",
+          "product_id": "B08JCQP3JW",
+          "ms": 5.601750000096217
+        },
+        {
+          "sequence": 8,
+          "event_id": "EVT-008",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "e5a3a7fb-8fb3-5e91-9c54-814075d63ee6",
+          "product_id": "B077FZDNJ2",
+          "ms": 7.5351819996285485
+        },
+        {
+          "sequence": 9,
+          "event_id": "EVT-009",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "096e4fea-09d7-54de-b2a4-3e11a4007cfc",
+          "product_id": "B081JP8CC6",
+          "ms": 3.9908599992486415
+        },
+        {
+          "sequence": 10,
+          "event_id": "EVT-010",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "addd4d10-3065-535a-b7dc-8191a730c472",
+          "product_id": "B07GWRF23V",
+          "ms": 14.21742999991693
+        },
+        {
+          "sequence": 11,
+          "event_id": "EVT-011",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "ece00341-e268-5b10-9210-1758348e1e58",
+          "product_id": "B07XZBXCNB",
+          "ms": 4.3851999998878455
+        },
+        {
+          "sequence": 12,
+          "event_id": "EVT-012",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "1202c20e-88eb-58d9-9247-fa1d3fd0aef2",
+          "product_id": "B07S7B3SN2",
+          "ms": 3.6130570006207563
+        },
+        {
+          "sequence": 13,
+          "event_id": "EVT-013",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "5a0bbf29-4e42-5d81-b512-6048b2f5acc1",
+          "product_id": "8417441271",
+          "ms": 3.42737900064094
+        },
+        {
+          "sequence": 14,
+          "event_id": "EVT-014",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "e8869496-d4ee-59b7-821b-d4141a126312",
+          "product_id": "B00JOH9FRO",
+          "ms": 3.4438980001141317
+        },
+        {
+          "sequence": 15,
+          "event_id": "EVT-015",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "36f46947-09fe-5bc4-a5b1-aeb32e48d592",
+          "product_id": "B07RL2XB4V",
+          "ms": 3.2086750006783404
+        },
+        {
+          "sequence": 16,
+          "event_id": "EVT-016",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "b74c55ca-eb85-5964-83ba-d79812b95e30",
+          "product_id": "B01JADTEKE",
+          "ms": 3.838480000013078
+        },
+        {
+          "sequence": 17,
+          "event_id": "EVT-017",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "b3eb4062-44fd-5e1a-bbdf-1d5357452d74",
+          "product_id": "AURUM-NEW-001",
+          "ms": 5.067117000180588
+        },
+        {
+          "sequence": 18,
+          "event_id": "EVT-018",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "2d8b0e1e-6581-5a9e-9394-6aa93336c7ea",
+          "product_id": "AURUM-NEW-002",
+          "ms": 3.739758999472542
+        },
+        {
+          "sequence": 19,
+          "event_id": "EVT-019",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "0ebc5080-c2e5-5840-95e3-3641fcda4d8a",
+          "product_id": "AURUM-NEW-003",
+          "ms": 4.71979400026612
+        },
+        {
+          "sequence": 20,
+          "event_id": "EVT-020",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "1663e513-0f31-52d5-a852-4666465c7528",
+          "product_id": "AURUM-NEW-004",
+          "ms": 3.570136999769602
+        },
+        {
+          "sequence": 21,
+          "event_id": "EVT-021",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "a1cf14f7-053d-5549-8c50-b8e904ab3f3d",
+          "product_id": "AURUM-NEW-005",
+          "ms": 5.034943999817187
+        },
+        {
+          "sequence": 22,
+          "event_id": "EVT-022",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "2fbca47f-ecc8-53ea-9c46-70858c4099db",
+          "product_id": "AURUM-NEW-006",
+          "ms": 4.875332000665367
+        },
+        {
+          "sequence": 23,
+          "event_id": "EVT-023",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "9c1882af-6c6d-50a4-a1d1-f068f086b38b",
+          "product_id": "AURUM-NEW-007",
+          "ms": 3.271536000283959
+        },
+        {
+          "sequence": 24,
+          "event_id": "EVT-024",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "fa42da6f-d75f-52b3-884e-f19e39f81ab7",
+          "product_id": "AURUM-NEW-008",
+          "ms": 4.917444000057003
+        }
+      ]
+    },
+    {
+      "ejecucion": 2,
+      "segundos_totales": 0.08782391299973824,
+      "ms_por_evento": {
+        "min": 2.4816250006551854,
+        "mediana": 3.7626530001944047,
+        "max": 5.130755999743997
+      },
+      "recuento_exacto": 15000,
+      "huella_payloads": "996be4b08a55e4d1f6e7dd644a1b0c3a673c4e34f6624d0e9b165a3817384577",
+      "eventos": [
+        {
+          "sequence": 1,
+          "event_id": "EVT-001",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "e1a0e559-6a49-5be5-b617-ec8a4899e975",
+          "product_id": "B000G3T55M",
+          "ms": 3.567902999748185
+        },
+        {
+          "sequence": 2,
+          "event_id": "EVT-002",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "0df8a596-0bc2-5deb-bc84-69b63972f975",
+          "product_id": "B07NV4L2W5",
+          "ms": 3.9574030006406247
+        },
+        {
+          "sequence": 3,
+          "event_id": "EVT-003",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "f5726a4e-1d31-5c25-b109-2f3fb8aa6567",
+          "product_id": "B00BEFAR80",
+          "ms": 4.310852999878989
+        },
+        {
+          "sequence": 4,
+          "event_id": "EVT-004",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "35c0c946-4061-50f6-a672-96e62991f53b",
+          "product_id": "B076HKFZ8N",
+          "ms": 4.308841999772994
+        },
+        {
+          "sequence": 5,
+          "event_id": "EVT-005",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "7b2d843d-0607-54a8-863f-934716fda42e",
+          "product_id": "B07JYHSK27",
+          "ms": 4.152920000706217
+        },
+        {
+          "sequence": 6,
+          "event_id": "EVT-006",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "e28de4d9-bb45-5a32-b163-4484c54f5bcf",
+          "product_id": "B07N379P73",
+          "ms": 4.724595999505254
+        },
+        {
+          "sequence": 7,
+          "event_id": "EVT-007",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "1666e8ac-f215-5cbb-90be-e04feeff44a8",
+          "product_id": "B08JCQP3JW",
+          "ms": 5.130755999743997
+        },
+        {
+          "sequence": 8,
+          "event_id": "EVT-008",
+          "operation": "UPSERT",
+          "tipo": "actualizacion",
+          "record_id": "e5a3a7fb-8fb3-5e91-9c54-814075d63ee6",
+          "product_id": "B077FZDNJ2",
+          "ms": 4.328718999204284
+        },
+        {
+          "sequence": 9,
+          "event_id": "EVT-009",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "096e4fea-09d7-54de-b2a4-3e11a4007cfc",
+          "product_id": "B081JP8CC6",
+          "ms": 2.5168279998979415
+        },
+        {
+          "sequence": 10,
+          "event_id": "EVT-010",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "addd4d10-3065-535a-b7dc-8191a730c472",
+          "product_id": "B07GWRF23V",
+          "ms": 2.5474029998804326
+        },
+        {
+          "sequence": 11,
+          "event_id": "EVT-011",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "ece00341-e268-5b10-9210-1758348e1e58",
+          "product_id": "B07XZBXCNB",
+          "ms": 2.4816250006551854
+        },
+        {
+          "sequence": 12,
+          "event_id": "EVT-012",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "1202c20e-88eb-58d9-9247-fa1d3fd0aef2",
+          "product_id": "B07S7B3SN2",
+          "ms": 2.6220449999527773
+        },
+        {
+          "sequence": 13,
+          "event_id": "EVT-013",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "5a0bbf29-4e42-5d81-b512-6048b2f5acc1",
+          "product_id": "8417441271",
+          "ms": 3.2209940000029746
+        },
+        {
+          "sequence": 14,
+          "event_id": "EVT-014",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "e8869496-d4ee-59b7-821b-d4141a126312",
+          "product_id": "B00JOH9FRO",
+          "ms": 2.7336169996488024
+        },
+        {
+          "sequence": 15,
+          "event_id": "EVT-015",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "36f46947-09fe-5bc4-a5b1-aeb32e48d592",
+          "product_id": "B07RL2XB4V",
+          "ms": 2.633994999996503
+        },
+        {
+          "sequence": 16,
+          "event_id": "EVT-016",
+          "operation": "DELETE",
+          "tipo": "eliminacion",
+          "record_id": "b74c55ca-eb85-5964-83ba-d79812b95e30",
+          "product_id": "B01JADTEKE",
+          "ms": 2.755347999482183
+        },
+        {
+          "sequence": 17,
+          "event_id": "EVT-017",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "b3eb4062-44fd-5e1a-bbdf-1d5357452d74",
+          "product_id": "AURUM-NEW-001",
+          "ms": 4.050519999509561
+        },
+        {
+          "sequence": 18,
+          "event_id": "EVT-018",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "2d8b0e1e-6581-5a9e-9394-6aa93336c7ea",
+          "product_id": "AURUM-NEW-002",
+          "ms": 3.53272200027277
+        },
+        {
+          "sequence": 19,
+          "event_id": "EVT-019",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "0ebc5080-c2e5-5840-95e3-3641fcda4d8a",
+          "product_id": "AURUM-NEW-003",
+          "ms": 4.455776000213518
+        },
+        {
+          "sequence": 20,
+          "event_id": "EVT-020",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "1663e513-0f31-52d5-a852-4666465c7528",
+          "product_id": "AURUM-NEW-004",
+          "ms": 2.8680670002358966
+        },
+        {
+          "sequence": 21,
+          "event_id": "EVT-021",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "a1cf14f7-053d-5549-8c50-b8e904ab3f3d",
+          "product_id": "AURUM-NEW-005",
+          "ms": 4.118445000131032
+        },
+        {
+          "sequence": 22,
+          "event_id": "EVT-022",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "2fbca47f-ecc8-53ea-9c46-70858c4099db",
+          "product_id": "AURUM-NEW-006",
+          "ms": 2.681704999304202
+        },
+        {
+          "sequence": 23,
+          "event_id": "EVT-023",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "9c1882af-6c6d-50a4-a1d1-f068f086b38b",
+          "product_id": "AURUM-NEW-007",
+          "ms": 4.225345999657293
+        },
+        {
+          "sequence": 24,
+          "event_id": "EVT-024",
+          "operation": "UPSERT",
+          "tipo": "alta",
+          "record_id": "fa42da6f-d75f-52b3-884e-f19e39f81ab7",
+          "product_id": "AURUM-NEW-008",
+          "ms": 4.480052999497275
+        }
+      ]
+    }
+  ],
+  "comprobaciones": {
+    "idempotencia_payloads": true,
+    "idempotencia_vectores": true,
+    "recuento_esperado": true,
+    "ids_iguales_al_esperado": true,
+    "borrados_ausentes": true,
+    "altas_presentes": true,
+    "metadatos_iguales_al_esperado": true,
+    "metadatos_distintos": [],
+    "vectores_afectados_max_dif": 0.0,
+    "vectores_afectados_ok": true,
+    "vectores_sin_cambios": {
+      "muestra": 300,
+      "max_dif": 0.0,
+      "ok": true
+    },
+    "coleccion_original_intacta": true,
+    "coleccion_original_recuento": 15000
+  },
+  "estado_coleccion_pruebas": {
+    "status": "green",
+    "optimizer_status": "ok",
+    "points_count": 15000,
+    "indexed_vectors_count": 14600,
+    "segments_count": 6,
+    "recuento_exacto": 15000,
+    "config": {
+      "vectores": {
+        "size": 384,
+        "distance": "Cosine"
+      },
+      "hnsw": {
+        "m": 16,
+        "ef_construct": 100,
+        "full_scan_threshold_kb": 10
+      },
+      "indexing_threshold_kb": 1000
+    },
+    "payload_schema": {
+      "brand": "keyword"
+    }
+  }
+}

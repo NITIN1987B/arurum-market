@@ -1,0 +1,45 @@
+{
+  "coleccion": "aurum_products",
+  "coleccion_creada_en_esta_ejecucion": true,
+  "embeddings": {
+    "origen": "cache",
+    "segundos": 0.0
+  },
+  "ingestas": [
+    {
+      "puntos": 15000,
+      "lotes": 59,
+      "segundos": 3.154964996999979,
+      "recuento_exacto": 15000
+    },
+    {
+      "puntos": 15000,
+      "lotes": 59,
+      "segundos": 10.835927753000078,
+      "recuento_exacto": 15000
+    }
+  ],
+  "estado_final": {
+    "status": "green",
+    "optimizer_status": "ok",
+    "points_count": 15000,
+    "indexed_vectors_count": 14848,
+    "segments_count": 6,
+    "recuento_exacto": 15000,
+    "config": {
+      "vectores": {
+        "size": 384,
+        "distance": "Cosine"
+      },
+      "hnsw": {
+        "m": 16,
+        "ef_construct": 100
+      },
+      "indexing_threshold_kb": 1000
+    },
+    "payload_schema": {
+      "brand": "keyword"
+    }
+  },
+  "lote": 256
+}

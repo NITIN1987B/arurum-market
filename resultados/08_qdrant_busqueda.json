@@ -1,0 +1,1255 @@
+{
+  "estado_tras_reinicio": {
+    "status": "green",
+    "optimizer_status": "ok",
+    "points_count": 15000,
+    "indexed_vectors_count": 14848,
+    "segments_count": 6,
+    "recuento_exacto": 15000,
+    "config": {
+      "vectores": {
+        "size": 384,
+        "distance": "Cosine"
+      },
+      "hnsw": {
+        "m": 16,
+        "ef_construct": 100,
+        "full_scan_threshold_kb": 10
+      },
+      "indexing_threshold_kb": 1000
+    },
+    "payload_schema": {
+      "brand": "keyword"
+    }
+  },
+  "errores_gestionados": {
+    "conexion_no_disponible": "No se puede conectar con Qdrant en http://localhost:6399: [Errno 111] Connection refused",
+    "coleccion_inexistente": "La colección 'no_existe' no existe",
+    "coleccion_vacia": "La colección 'aurum_products_prueba_vacia' está vacía",
+    "filtro_sin_resultados": "0 resultados"
+  },
+  "consultas_filtradas": [
+    {
+      "workload_id": "FILTER-001",
+      "query_text": "herramienta inalámbrica para perforar",
+      "marca": "Einhell",
+      "cumple": true,
+      "resultados": [
+        {
+          "posicion": 1,
+          "record_id": "389e7c04-a557-527e-8dfd-bcc9df5d4134",
+          "product_id": "B01N6Y6G16",
+          "title": "Einhell Atornillador inalámbrico TE-CD 18 Li-i Brushless Power X-Change (con función de impacto, Li-Ion, 18 V, 2 velocidades, 60 Nm, luz LED, maletín, incl. 2 baterías de 2,0 Ah y cargador)",
+          "brand": "Einhell",
+          "color": null,
+          "locale": "es",
+          "score": 0.88684773
+        },
+        {
+          "posicion": 2,
+          "record_id": "b4aea638-9b4a-5bf3-9132-4d3f2fb7b349",
+          "product_id": "B00IYEEY0Q",
+          "title": "Einhell Martillo perforador TC-RH 900 (900 W, 3 J, capacidad de perforación en hormigón 26 mm, soporte SDS-Plus, tope de profundidad metálico, maletín)",
+          "brand": "Einhell",
+          "color": "Rojo",
+          "locale": "es",
+          "score": 0.8852333
+        },
+        {
+          "posicion": 3,
+          "record_id": "79f2c256-2305-5a1f-accf-38ac28f4b11a",
+          "product_id": "B08ZMZZRJH",
+          "title": "Einhell Kit Martillo perforador con batería HEROCCO+5 Power X-Change (iones de litio, 18 V, 2.2 J, 18 Nm, SDS-Plus, incl. batería 3,0 Ah, cargador, 3 brocas, cincel plano, cincel punta y E-Box)",
+          "brand": "Einhell",
+          "color": "Rojo/Negro",
+          "locale": "es",
+          "score": 0.87576324
+        },
+        {
+          "posicion": 4,
+          "record_id": "ee0e0bc7-867b-56fb-bf91-b0545509cdea",
+          "product_id": "B01AB2KU5G",
+          "title": "Einhell Expert Martillo perforador y cincelador Power X-Change (TE-HD 18 Li Kit) 18V con luz led, 5700 rpm (incluye batería 1.5Ah, cargador rápido y maletín)(ref. 4513810)",
+          "brand": "Einhell",
+          "color": "Negro/Rojo",
+          "locale": "es",
+          "score": 0.8752632
+        },
+        {
+          "posicion": 5,
+          "record_id": "e29550b9-3563-5c5f-9835-9d808c885a0d",
+          "product_id": "B07GSD93Q8",
+          "title": "Einhell Taladro de impacto sin cable TE-CD 12/1 Li-i (2x 2,0Ah Li-Ion, 12 V, 22 ajustes de par, caja cambios 2 veloc., incl. función taladro impacto, LED, incl. 2x 2,0 Ah batería + 45 min. cargador)",
+          "brand": "Einhell",
+          "color": null,
+          "locale": "es",
+          "score": 0.8721818
+        },
+        {
+          "posicion": 6,
+          "record_id": "b7cd2847-a7c3-5709-911f-6991820cbc5b",
+          "product_id": "B0798C8QF6",
+          "title": "Einhell Herramienta multifuncional TC-MG 220/1 E (220 W, incluido adaptador de extracción de polvo, placa de lijado triangular, 1 papel de lija, raspador, hoja de sierra de incisión HCS)",
+          "brand": "Einhell",
+          "color": "Negro, Rojo",
+          "locale": "es",
+          "score": 0.8614508
+        },
+        {
+          "posicion": 7,
+          "record_id": "274ef4d6-f47d-5d17-bd98-3a1b4e55c13b",
+          "product_id": "B01BMABAXM",
+          "title": "Einhell 4259950 CC-IW 950 Llave de impacto (950W, 2,300 rpm, 450 Nm, agarre suave, interruptor basculante para rotación derecha / izquierda, incl. 4 enchufes y estuche de transporte)",
+          "brand": "Einhell",
+          "color": "Negro/ Rojo",
+          "locale": "es",
+          "score": 0.8465736
+        },
+        {
+          "posicion": 8,
+          "record_id": "9713ca2b-3856-5f1e-ad06-1b822215a6f7",
+          "product_id": "B01N1Q5GCJ",
+          "title": "Einhell Cortasetos eléctrico GC-EH 5747 (570 W, interruptor de seguridad a dos manos con parada de la cuchilla, cuchillas de seguridad de corte a contracorriente y de doble cara)",
+          "brand": "Einhell",
+          "color": "Negro, Rojo",
+          "locale": "es",
+          "score": 0.8454027
+        },
+        {
+          "posicion": 9,
+          "record_id": "b9e6bb30-bf54-5e3f-aa8e-a1a80ae33015",
+          "product_id": "B00T6JXOOU",
+          "title": "Einhell Lijadora de disco de pie TC-US 400 (375 W, 1.450 1/min de velocidad, mesa de apoyo de aluminio, tope en cruz, incl. cinta de lijado y papel de lija)",
+          "brand": "Einhell",
+          "color": null,
+          "locale": "es",
+          "score": 0.8418627
+        },
+        {
+          "posicion": 10,
+          "record_id": "17961e06-2b25-5b3a-9add-8051f28a15aa",
+          "product_id": "B00G66VIOY",
+          "title": "Einhell Lijadora Delta TC-DS 19 (190W, 20000 rpm, empuñadura suave ergonómica, Extreme Fix, adaptador de extracción de polvo, incluye 3 piezas de papel de lija)",
+          "brand": "Einhell",
+          "color": null,
+          "locale": "es",
+          "score": 0.8407246
+        }
+      ],
+      "marcas_distintas_sin_filtro": [
+        "Bestgle",
+        "Black+Decker",
+        "GranVela",
+        "LQKYWNA",
+        "SmartPoorer"
+      ]
+    },
+    {
+      "workload_id": "FILTER-002",
+      "query_text": "tableta ligera para estudiar y tomar apuntes",
+      "marca": "Apple",
+      "cumple": true,
+      "resultados": [
+        {
+          "posicion": 1,
+          "record_id": "25ec2e54-04c7-5226-93ec-ccf13177dd68",
+          "product_id": "B07YDY7MVN",
+          "title": "Apple iPad Mini 16GB 3G 4G Negro - Tablet (Minitableta, Pizarra, iOS, Negro, Polímero de Litio, 0 - 35 °C) (Reacondicionado)",
+          "brand": "Apple",
+          "color": "Negro",
+          "locale": "es",
+          "score": 0.8253097
+        },
+        {
+          "posicion": 2,
+          "record_id": "352ca893-2db3-506a-ad93-66ffbd001a18",
+          "product_id": "B00M4L4O96",
+          "title": "Apple iPad Air 16GB Wi-Fi - Silver (Reacondicionado)",
+          "brand": "Apple",
+          "color": "blanco",
+          "locale": "es",
+          "score": 0.81889844
+        },
+        {
+          "posicion": 3,
+          "record_id": "65912aaf-2eaa-5850-b01a-d932856dec95",
+          "product_id": "B09335VHTN",
+          "title": "2021 Apple iPad Pro (de 12,9 Pulgadas, con Wi-Fi, 256 GB) - Plata (5.ª generación)",
+          "brand": "Apple",
+          "color": "Plata",
+          "locale": "es",
+          "score": 0.8142917
+        },
+        {
+          "posicion": 4,
+          "record_id": "298ab298-047c-515d-8b33-f24eed290106",
+          "product_id": "B0721XQDY5",
+          "title": "Apple iPad Pro (12,9 pulgadas y 512 GB con Wi-Fi + Cellular) - Plata (Modelo Anterior)",
+          "brand": "Apple",
+          "color": "Plata",
+          "locale": "es",
+          "score": 0.8127682
+        },
+        {
+          "posicion": 5,
+          "record_id": "ce619410-06fc-50cc-bec3-16e368deac3e",
+          "product_id": "B07H8GXMQ9",
+          "title": "Apple iPad Pro 12.9 (1.ª Generación) 32GB Wi-Fi - Gris Espacial (Reacondicionado)",
+          "brand": "Apple",
+          "color": "Gris",
+          "locale": "es",
+          "score": 0.8118626
+        },
+        {
+          "posicion": 6,
+          "record_id": "5e51686e-5bf9-5c29-b545-b6fc2188a94e",
+          "product_id": "B01EY3YAOA",
+          "title": "Altavoz portátil Beats Pill+ - Negro",
+          "brand": "Apple",
+          "color": "Negro",
+          "locale": "es",
+          "score": 0.81129783
+        },
+        {
+          "posicion": 7,
+          "record_id": "ec482d87-3990-523d-a8d4-e89bca2ab8a0",
+          "product_id": "B07F7BWMRC",
+          "title": "Apple iPad Air 32GB Wi-Fi - Space Grey (Reacondicionado)",
+          "brand": "Apple",
+          "color": "Gris",
+          "locale": "es",
+          "score": 0.80788547
+        },
+        {
+          "posicion": 8,
+          "record_id": "d277ddcb-7bc2-5aa0-bfff-ec59189bab85",
+          "product_id": "B07S2SMN87",
+          "title": "Apple iPad Pro 12.9 (1.ª Generación) 256GB Wi-Fi + Cellular - Gris Espacial - Desbloqueado (Reacondicionado)",
+          "brand": "Apple",
+          "color": "Gris",
+          "locale": "es",
+          "score": 0.8061365
+        },
+        {
+          "posicion": 9,
+          "record_id": "fb89a137-f491-55d0-9954-61a9b7b5eb0a",
+          "product_id": "B07YM1BLQ3",
+          "title": "Apple iPad Pro 12.9 (2.ª Generación) 64GB 4G - Plata - Desbloqueado (Reacondicionado)",
+          "brand": "Apple",
+          "color": null,
+          "locale": "es",
+          "score": 0.8056269
+        },
+        {
+          "posicion": 10,
+          "record_id": "7cac59bd-1118-5b88-b2f8-504cec61b4e3",
+          "product_id": "B07TFH87BK",
+          "title": "Apple iPad Pro 12.9 (1.ª Generación) 128GB 4G - Gris Espacial - Desbloqueado (Reacondicionado)",
+          "brand": "Apple",
+          "color": "gris",
+          "locale": "es",
+          "score": 0.80543756
+        }
+      ],
+      "marcas_distintas_sin_filtro": [
+        "DK",
+        "LEKUFEE",
+        "LITOM",
+        "METALBAY",
+        "N2 Natural Nutrition",
+        "NEWYES",
+        "TECLAST",
+        "UNIQUEBELLA",
+        "YOTOPT",
+        "mafiti"
+      ]
+    },
+    {
+      "workload_id": "FILTER-003",
+      "query_text": "zapatillas cómodas para salir a correr",
+      "marca": "NIKE",
+      "cumple": true,
+      "resultados": [
+        {
+          "posicion": 1,
+          "record_id": "c3556d54-afe1-5c30-8174-6fe824b53147",
+          "product_id": "B084GDT32J",
+          "title": "Nike ACG React Terra Gobe Trail Zapatillas de correr para hombre, Apenas Volt 701, 45 EU",
+          "brand": "NIKE",
+          "color": "Apenas Volt 701",
+          "locale": "es",
+          "score": 0.8850602
+        },
+        {
+          "posicion": 2,
+          "record_id": "ba776f97-8a55-502a-99d6-7237a9d1df89",
+          "product_id": "B014ZV7548",
+          "title": "Nike MD Runner 2 (GS), Zapatillas de Correr Mujer, Negro (Black/Wolf Grey/White), 36 EU",
+          "brand": "NIKE",
+          "color": "Negro Black Wolf Grey White",
+          "locale": "es",
+          "score": 0.88396907
+        },
+        {
+          "posicion": 3,
+          "record_id": "67d19d89-f0e2-5e68-9159-f29bd0c4a8a5",
+          "product_id": "B01MZ412XL",
+          "title": "Nike Wmns Air Zoom Pegasus 34, Zapatillas de Running Mujer, Multicolor (Light Bone/Chrome/Pale Grey/Sail 004), 38 EU",
+          "brand": "NIKE",
+          "color": "Multicolor Light Bone Chrome Pale Grey Sail 004",
+          "locale": "es",
+          "score": 0.8838346
+        },
+        {
+          "posicion": 4,
+          "record_id": "cf661480-de13-515e-bd5c-d53433e84a72",
+          "product_id": "B014ZV76UG",
+          "title": "Nike MD Runner 2 (GS), Zapatillas de Correr Unisex Adulto, Negro (Black/Wolf Grey/White), 39 EU",
+          "brand": "NIKE",
+          "color": "Negro Black Wolf Grey White",
+          "locale": "es",
+          "score": 0.8815634
+        },
+        {
+          "posicion": 5,
+          "record_id": "7fd1ffae-e3a7-5d70-98c5-258839d4c0f3",
+          "product_id": "B014ZV6S1Y",
+          "title": "Nike MD Runner 2 GS, Zapatillas de Correr Mujer, Negro (Black/Wolf Grey/White), 37.5 EU",
+          "brand": "NIKE",
+          "color": "Negro Black Wolf Grey White",
+          "locale": "es",
+          "score": 0.8811101
+        },
+        {
+          "posicion": 6,
+          "record_id": "23426dd5-1833-570b-bdef-5a45c52fd1c5",
+          "product_id": "B08Q8RF8LN",
+          "title": "Nike Run Swift 2, Zapatillas para Correr Hombre, Midnight Navy White Obsidian, 39 EU",
+          "brand": "NIKE",
+          "color": "Midnight Navy White Obsidian",
+          "locale": "es",
+          "score": 0.88036346
+        },
+        {
+          "posicion": 7,
+          "record_id": "86fda1b2-15a1-549a-92ae-e701f2560ca3",
+          "product_id": "B0784R68KD",
+          "title": "Nike Wmns Air Huarache Run PRM 683818500, Deportivas - 37.5 EU",
+          "brand": "NIKE",
+          "color": "Violeta",
+          "locale": "es",
+          "score": 0.87788343
+        },
+        {
+          "posicion": 8,
+          "record_id": "750e2a65-30e2-571a-aa83-1f56c8cc1ec0",
+          "product_id": "B00PZ8ZLKG",
+          "title": "Nike MD Runner 2, Zapatillas de Running Mujer, Negro (Black / Black-White), 40",
+          "brand": "NIKE",
+          "color": "Negro Black Black White",
+          "locale": "es",
+          "score": 0.8770323
+        },
+        {
+          "posicion": 9,
+          "record_id": "b7c0e12a-7f81-5973-a4ba-745860cbe1b8",
+          "product_id": "B07ZTW38C9",
+          "title": "Nike Air MAX 270 React (GS), Zapatillas para Correr, Negro (Black Cerulean Thunder Grey Barely Volt), 38 EU",
+          "brand": "NIKE",
+          "color": "Negro Black Cerulean Thunder Grey Barely Volt",
+          "locale": "es",
+          "score": 0.876716
+        },
+        {
+          "posicion": 10,
+          "record_id": "8217e734-bb7e-56e6-b0a7-148bc2b266e9",
+          "product_id": "B079QJ8891",
+          "title": "Nike W Air MAX 270, Zapatillas de Running Mujer, Blanco White Black White 100, 40 EU",
+          "brand": "NIKE",
+          "color": "Blanco White Black White 100",
+          "locale": "es",
+          "score": 0.87325245
+        }
+      ],
+      "marcas_distintas_sin_filtro": [
+        "AONETIGER",
+        "ASICS",
+        "SALOMON",
+        "Sisttke",
+        "XIDISO"
+      ]
+    },
+    {
+      "workload_id": "FILTER-004",
+      "query_text": "monitor para trabajar con varias ventanas",
+      "marca": "SAMSUNG",
+      "cumple": true,
+      "resultados": [
+        {
+          "posicion": 1,
+          "record_id": "4d559c5d-0cbc-555b-acef-8e6bc349d3fa",
+          "product_id": "B0913JG3QF",
+          "title": "Samsung LS32A704NWUXEN - Monitor de 32\" 4K UHD (3,840 x 2,160, panel IPS), HDR10, 5ms, Flicker free, HDMI, Display Port, inclinable",
+          "brand": "SAMSUNG",
+          "color": "Único",
+          "locale": "es",
+          "score": 0.84805965
+        },
+        {
+          "posicion": 2,
+          "record_id": "0b780b52-4304-5de7-ba8b-66692e4db4b1",
+          "product_id": "B07Y8WBSP8",
+          "title": "Samsung S24F354 - Monitor de 24\" Full HD (1920x1080, 4 ms, 60 Hz, LED, 16:9, 1000:1, 250 cd/m², 178°, HDMI, VGA, Base Redonda) Negro",
+          "brand": "SAMSUNG",
+          "color": "Negro",
+          "locale": "es",
+          "score": 0.8461541
+        },
+        {
+          "posicion": 3,
+          "record_id": "f9db96a2-93ea-53d2-99aa-13cc5d390c4c",
+          "product_id": "B07JCF1TQ4",
+          "title": "Samsung U32R592 - Monitor Curvo sin marcos de 32'' 4K (3840x2160, LED, UHD, 60Hz, 4ms, 1500R, 2500:1, ajuste de inclinación), Gris Oscuro",
+          "brand": "SAMSUNG",
+          "color": "Gris Oscuro",
+          "locale": "es",
+          "score": 0.8451159
+        },
+        {
+          "posicion": 4,
+          "record_id": "254df1b2-104a-5105-9a50-4c82ec875d6f",
+          "product_id": "B083QTRM4P",
+          "title": "Samsung S24R352 - Monitor de 24'' sin marcos (Full HD, 5 ms, 75 Hz, FreeSync, Flicker-Free, LED, IPS, 16:9, 1000:1, 250 cd/m², 178°, HDMI, InfinityEdge, Base en V) Plata / Negro",
+          "brand": "SAMSUNG",
+          "color": "2020 Model",
+          "locale": "es",
+          "score": 0.8444262
+        },
+        {
+          "posicion": 5,
+          "record_id": "f8a8fe1a-e263-57fa-8fc9-6a95f5ff450b",
+          "product_id": "B08KNX9YYH",
+          "title": "Samsung G33T Monitor Gaming Odyssey de 27\", VA, Full HD 1920 x 1080, 16:09, 144 Hz, 1 ms, Freesync Premium, 1 Display Port, 1 HDMI, Eye Saver Mode, Flicker Free Technology, negro",
+          "brand": "SAMSUNG",
+          "color": "2021 Model",
+          "locale": "es",
+          "score": 0.840981
+        },
+        {
+          "posicion": 6,
+          "record_id": "9589afdd-5408-5690-a540-7a072108ac00",
+          "product_id": "B07SPHG265",
+          "title": "Samsung C32JG56 - Monitor Curvo Gaming de 32\" (QHD, 4 ms, 144 Hz, FreeSync, LED, 16:9, 3000:1, 1800R, 2x HDMI, Inclinacion ajustable) Gris Oscuro",
+          "brand": "SAMSUNG",
+          "color": "Gris oscuro",
+          "locale": "es",
+          "score": 0.84026015
+        },
+        {
+          "posicion": 7,
+          "record_id": "cab0fb73-e716-5f2c-9c8b-c62fc2d93b91",
+          "product_id": "B083VGYB3T",
+          "title": "Samsung S27R350 - Monitor de 27'' sin Marcos (Full HD, 5 ms, 75 Hz, FreeSync, Flicker-Free, LED, IPS, 16:9, 1000:1, 250 CD/m², 178°, HDMI, InfinityEdge, Base en V) Plata/Negro/Gris Oscuro",
+          "brand": "SAMSUNG",
+          "color": "Gris Oscuro",
+          "locale": "es",
+          "score": 0.8400101
+        },
+        {
+          "posicion": 8,
+          "record_id": "335fea8c-9b48-5979-bc03-2c1b296bd6a0",
+          "product_id": "B06XXPL9G9",
+          "title": "Samsung SNH-V6414BN Cámara de Seguridad IP Interior Negro 1920 x 1080Pixeles - Cámara de vigilancia (Cámara de Seguridad IP, Interior, Negro, Escritorio, 1920 x 1080 Pixeles, 2 MP)",
+          "brand": "SAMSUNG",
+          "color": "Negro",
+          "locale": "es",
+          "score": 0.83960956
+        },
+        {
+          "posicion": 9,
+          "record_id": "8632ee3e-d89d-5f89-b979-f6f5e0293132",
+          "product_id": "B07PQ4MPT6",
+          "title": "Samsung C49RG94SSU Pantalla para PC 124,5 cm (49\") UltraWide Dual Quad HD LCD Curva Negro - Monitor (124,5 cm (49\"), 5120 x 1440 Pixeles, UltraWide Dual Quad HD, LCD, 4 ms, Negro)",
+          "brand": "SAMSUNG",
+          "color": "Negro",
+          "locale": "es",
+          "score": 0.8355311
+        },
+        {
+          "posicion": 10,
+          "record_id": "8deb8f00-ca38-55ee-bcde-3a623f1bd481",
+          "product_id": "B08MDCQY9H",
+          "title": "Smart Monitor M7 32\", Panel VA 32\", resolución UHD 4K (3,840 x 2,160), HDR10, Tizen, Smart Hub, USB Tipo-C, Negro",
+          "brand": "SAMSUNG",
+          "color": "Negro",
+          "locale": "es",
+          "score": 0.83504677
+        }
+      ],
+      "marcas_distintas_sin_filtro": [
+        "AOC",
+        "BONTEC",
+        "EIZO",
+        "HUANUO",
+        "Navaris",
+        "PUTORSEN",
+        "Thinlerain",
+        "Tuo3eu"
+      ]
+    }
+  ],
+  "comparacion_qdrant_vs_flat": {
+    "exacta": {
+      "ann_at_10": 1.0,
+      "ann_at_10_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 1.0,
+        "33633": 1.0,
+        "38249": 1.0,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "dif_max_score_vs_flat": 1.4639739986943567e-07,
+      "latencia_p50_ms": 3.3233799999834446,
+      "latencia_p95_ms": 4.474984899889023,
+      "ids_recuperados": {
+        "13357": [
+          "B091BB18QV",
+          "B015FMZ4MQ",
+          "B07S852KTG",
+          "B07S946NHS",
+          "B091BWS8VF",
+          "B00YMT0IKW",
+          "B07S37RMMP",
+          "B00L2IQYWW",
+          "B07S4CB9VT",
+          "B00YMSZDZS"
+        ],
+        "18868": [
+          "B07VQJFQBD",
+          "B0714N7942",
+          "B07XBNRNZQ",
+          "B06X9WSSLL",
+          "B079FTG3Z7",
+          "B071RN7FHT",
+          "B07PL1648Y",
+          "B00CBSC9YE",
+          "B07S8V24XR",
+          "B079FXFQ7C"
+        ],
+        "28703": [
+          "B08FC69VMH",
+          "B08GYFBKD4",
+          "B083BM815K",
+          "B00O6T7N2O",
+          "B08M3LJX5H",
+          "B08822GWJV",
+          "B08HZ3YBPH",
+          "B092JB6FPY",
+          "B08TX2KN7L",
+          "B08SWF4FZ2"
+        ],
+        "31224": [
+          "B07HP6XKC6",
+          "B006Q8VAL8",
+          "B01NARXQ2E",
+          "B07FPFLGNL",
+          "B00CES5A60",
+          "B08753P4LZ",
+          "B01MU31H1P",
+          "0130085316",
+          "B07YFFGWR5",
+          "B07CQ5RQX9"
+        ],
+        "33633": [
+          "B07TG2VB9F",
+          "B07YG1C7D8",
+          "B07JCK13L4",
+          "B0753RX9VR",
+          "B09H42YXHC",
+          "B004RZL7UG",
+          "B07HHX8TNL",
+          "B0161N7XAO",
+          "B00EM9ZVAY",
+          "B00X1ASPGM"
+        ],
+        "38249": [
+          "1683258703",
+          "B08KSL2NGZ",
+          "B098GX2DDJ",
+          "B07TJKBT7T",
+          "B08BWTFMV4",
+          "1661380700",
+          "B00000JALK",
+          "B07WGWMTCG",
+          "B06XKKSPGG",
+          "B09BHVMCC3"
+        ],
+        "43240": [
+          "B08ZS57R32",
+          "B08LYB2GP9",
+          "B08KPYKNWZ",
+          "B08MJBJWLP",
+          "B08FT5QDWJ",
+          "B09BCW927H",
+          "B08L6GSP7S",
+          "B08LZYZ1FJ",
+          "B08MQ42Z6P",
+          "B08DKWQD8R"
+        ],
+        "61533": [
+          "B01M31TMH8",
+          "B01I5JVBZK",
+          "B084BPS1LS",
+          "B01MSTVEZN",
+          "B0837V9T36",
+          "B07QB8484Y",
+          "B00WGOY7O8",
+          "B079ZYKLFD",
+          "B07FNQ3DHK",
+          "B07QB8484X"
+        ]
+      }
+    },
+    "hnsw_ef32": {
+      "ann_at_10": 0.9624999999999999,
+      "ann_at_10_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 0.9,
+        "33633": 1.0,
+        "38249": 0.8,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "dif_max_score_vs_flat": 0.003490918990325942,
+      "latencia_p50_ms": 2.590697499726957,
+      "latencia_p95_ms": 3.064174049632128,
+      "ids_recuperados": {
+        "13357": [
+          "B091BB18QV",
+          "B015FMZ4MQ",
+          "B07S852KTG",
+          "B07S946NHS",
+          "B091BWS8VF",
+          "B00YMT0IKW",
+          "B07S37RMMP",
+          "B00L2IQYWW",
+          "B07S4CB9VT",
+          "B00YMSZDZS"
+        ],
+        "18868": [
+          "B07VQJFQBD",
+          "B0714N7942",
+          "B07XBNRNZQ",
+          "B06X9WSSLL",
+          "B079FTG3Z7",
+          "B071RN7FHT",
+          "B07PL1648Y",
+          "B00CBSC9YE",
+          "B07S8V24XR",
+          "B079FXFQ7C"
+        ],
+        "28703": [
+          "B08FC69VMH",
+          "B08GYFBKD4",
+          "B083BM815K",
+          "B00O6T7N2O",
+          "B08M3LJX5H",
+          "B08822GWJV",
+          "B08HZ3YBPH",
+          "B092JB6FPY",
+          "B08TX2KN7L",
+          "B08SWF4FZ2"
+        ],
+        "31224": [
+          "B07HP6XKC6",
+          "B006Q8VAL8",
+          "B01NARXQ2E",
+          "B07FPFLGNL",
+          "B00CES5A60",
+          "B08753P4LZ",
+          "B01MU31H1P",
+          "B07YFFGWR5",
+          "B07CQ5RQX9",
+          "B001EHEH9I"
+        ],
+        "33633": [
+          "B07TG2VB9F",
+          "B07YG1C7D8",
+          "B07JCK13L4",
+          "B0753RX9VR",
+          "B09H42YXHC",
+          "B004RZL7UG",
+          "B07HHX8TNL",
+          "B0161N7XAO",
+          "B00EM9ZVAY",
+          "B00X1ASPGM"
+        ],
+        "38249": [
+          "1683258703",
+          "B08KSL2NGZ",
+          "B07TJKBT7T",
+          "B08BWTFMV4",
+          "1661380700",
+          "B00000JALK",
+          "B06XKKSPGG",
+          "B09BHVMCC3",
+          "B00CWZRPWW",
+          "2370551410"
+        ],
+        "43240": [
+          "B08ZS57R32",
+          "B08LYB2GP9",
+          "B08KPYKNWZ",
+          "B08MJBJWLP",
+          "B08FT5QDWJ",
+          "B09BCW927H",
+          "B08L6GSP7S",
+          "B08LZYZ1FJ",
+          "B08MQ42Z6P",
+          "B08DKWQD8R"
+        ],
+        "61533": [
+          "B01M31TMH8",
+          "B01I5JVBZK",
+          "B084BPS1LS",
+          "B01MSTVEZN",
+          "B0837V9T36",
+          "B07QB8484Y",
+          "B00WGOY7O8",
+          "B079ZYKLFD",
+          "B07FNQ3DHK",
+          "B07QB8484X"
+        ]
+      }
+    },
+    "hnsw_ef64": {
+      "ann_at_10": 0.9875,
+      "ann_at_10_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 0.9,
+        "33633": 1.0,
+        "38249": 1.0,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "dif_max_score_vs_flat": 0.0017650784469604996,
+      "latencia_p50_ms": 2.531821000502532,
+      "latencia_p95_ms": 3.067964399906485,
+      "ids_recuperados": {
+        "13357": [
+          "B091BB18QV",
+          "B015FMZ4MQ",
+          "B07S852KTG",
+          "B07S946NHS",
+          "B091BWS8VF",
+          "B00YMT0IKW",
+          "B07S37RMMP",
+          "B00L2IQYWW",
+          "B07S4CB9VT",
+          "B00YMSZDZS"
+        ],
+        "18868": [
+          "B07VQJFQBD",
+          "B0714N7942",
+          "B07XBNRNZQ",
+          "B06X9WSSLL",
+          "B079FTG3Z7",
+          "B071RN7FHT",
+          "B07PL1648Y",
+          "B00CBSC9YE",
+          "B07S8V24XR",
+          "B079FXFQ7C"
+        ],
+        "28703": [
+          "B08FC69VMH",
+          "B08GYFBKD4",
+          "B083BM815K",
+          "B00O6T7N2O",
+          "B08M3LJX5H",
+          "B08822GWJV",
+          "B08HZ3YBPH",
+          "B092JB6FPY",
+          "B08TX2KN7L",
+          "B08SWF4FZ2"
+        ],
+        "31224": [
+          "B07HP6XKC6",
+          "B006Q8VAL8",
+          "B01NARXQ2E",
+          "B07FPFLGNL",
+          "B00CES5A60",
+          "B08753P4LZ",
+          "B01MU31H1P",
+          "B07YFFGWR5",
+          "B07CQ5RQX9",
+          "B001EHEH9I"
+        ],
+        "33633": [
+          "B07TG2VB9F",
+          "B07YG1C7D8",
+          "B07JCK13L4",
+          "B0753RX9VR",
+          "B09H42YXHC",
+          "B004RZL7UG",
+          "B07HHX8TNL",
+          "B0161N7XAO",
+          "B00EM9ZVAY",
+          "B00X1ASPGM"
+        ],
+        "38249": [
+          "1683258703",
+          "B08KSL2NGZ",
+          "B098GX2DDJ",
+          "B07TJKBT7T",
+          "B08BWTFMV4",
+          "1661380700",
+          "B00000JALK",
+          "B07WGWMTCG",
+          "B06XKKSPGG",
+          "B09BHVMCC3"
+        ],
+        "43240": [
+          "B08ZS57R32",
+          "B08LYB2GP9",
+          "B08KPYKNWZ",
+          "B08MJBJWLP",
+          "B08FT5QDWJ",
+          "B09BCW927H",
+          "B08L6GSP7S",
+          "B08LZYZ1FJ",
+          "B08MQ42Z6P",
+          "B08DKWQD8R"
+        ],
+        "61533": [
+          "B01M31TMH8",
+          "B01I5JVBZK",
+          "B084BPS1LS",
+          "B01MSTVEZN",
+          "B0837V9T36",
+          "B07QB8484Y",
+          "B00WGOY7O8",
+          "B079ZYKLFD",
+          "B07FNQ3DHK",
+          "B07QB8484X"
+        ]
+      }
+    },
+    "hnsw_ef128": {
+      "ann_at_10": 1.0,
+      "ann_at_10_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 1.0,
+        "33633": 1.0,
+        "38249": 1.0,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "dif_max_score_vs_flat": 1.4639739986943567e-07,
+      "latencia_p50_ms": 2.8694655002254876,
+      "latencia_p95_ms": 3.6781659493954058,
+      "ids_recuperados": {
+        "13357": [
+          "B091BB18QV",
+          "B015FMZ4MQ",
+          "B07S852KTG",
+          "B07S946NHS",
+          "B091BWS8VF",
+          "B00YMT0IKW",
+          "B07S37RMMP",
+          "B00L2IQYWW",
+          "B07S4CB9VT",
+          "B00YMSZDZS"
+        ],
+        "18868": [
+          "B07VQJFQBD",
+          "B0714N7942",
+          "B07XBNRNZQ",
+          "B06X9WSSLL",
+          "B079FTG3Z7",
+          "B071RN7FHT",
+          "B07PL1648Y",
+          "B00CBSC9YE",
+          "B07S8V24XR",
+          "B079FXFQ7C"
+        ],
+        "28703": [
+          "B08FC69VMH",
+          "B08GYFBKD4",
+          "B083BM815K",
+          "B00O6T7N2O",
+          "B08M3LJX5H",
+          "B08822GWJV",
+          "B08HZ3YBPH",
+          "B092JB6FPY",
+          "B08TX2KN7L",
+          "B08SWF4FZ2"
+        ],
+        "31224": [
+          "B07HP6XKC6",
+          "B006Q8VAL8",
+          "B01NARXQ2E",
+          "B07FPFLGNL",
+          "B00CES5A60",
+          "B08753P4LZ",
+          "B01MU31H1P",
+          "0130085316",
+          "B07YFFGWR5",
+          "B07CQ5RQX9"
+        ],
+        "33633": [
+          "B07TG2VB9F",
+          "B07YG1C7D8",
+          "B07JCK13L4",
+          "B0753RX9VR",
+          "B09H42YXHC",
+          "B004RZL7UG",
+          "B07HHX8TNL",
+          "B0161N7XAO",
+          "B00EM9ZVAY",
+          "B00X1ASPGM"
+        ],
+        "38249": [
+          "1683258703",
+          "B08KSL2NGZ",
+          "B098GX2DDJ",
+          "B07TJKBT7T",
+          "B08BWTFMV4",
+          "1661380700",
+          "B00000JALK",
+          "B07WGWMTCG",
+          "B06XKKSPGG",
+          "B09BHVMCC3"
+        ],
+        "43240": [
+          "B08ZS57R32",
+          "B08LYB2GP9",
+          "B08KPYKNWZ",
+          "B08MJBJWLP",
+          "B08FT5QDWJ",
+          "B09BCW927H",
+          "B08L6GSP7S",
+          "B08LZYZ1FJ",
+          "B08MQ42Z6P",
+          "B08DKWQD8R"
+        ],
+        "61533": [
+          "B01M31TMH8",
+          "B01I5JVBZK",
+          "B084BPS1LS",
+          "B01MSTVEZN",
+          "B0837V9T36",
+          "B07QB8484Y",
+          "B00WGOY7O8",
+          "B079ZYKLFD",
+          "B07FNQ3DHK",
+          "B07QB8484X"
+        ]
+      }
+    },
+    "hnsw_ef256": {
+      "ann_at_10": 1.0,
+      "ann_at_10_por_consulta": {
+        "13357": 1.0,
+        "18868": 1.0,
+        "28703": 1.0,
+        "31224": 1.0,
+        "33633": 1.0,
+        "38249": 1.0,
+        "43240": 1.0,
+        "61533": 1.0
+      },
+      "dif_max_score_vs_flat": 1.4639739986943567e-07,
+      "latencia_p50_ms": 3.0045894995964773,
+      "latencia_p95_ms": 3.360210400160213,
+      "ids_recuperados": {
+        "13357": [
+          "B091BB18QV",
+          "B015FMZ4MQ",
+          "B07S852KTG",
+          "B07S946NHS",
+          "B091BWS8VF",
+          "B00YMT0IKW",
+          "B07S37RMMP",
+          "B00L2IQYWW",
+          "B07S4CB9VT",
+          "B00YMSZDZS"
+        ],
+        "18868": [
+          "B07VQJFQBD",
+          "B0714N7942",
+          "B07XBNRNZQ",
+          "B06X9WSSLL",
+          "B079FTG3Z7",
+          "B071RN7FHT",
+          "B07PL1648Y",
+          "B00CBSC9YE",
+          "B07S8V24XR",
+          "B079FXFQ7C"
+        ],
+        "28703": [
+          "B08FC69VMH",
+          "B08GYFBKD4",
+          "B083BM815K",
+          "B00O6T7N2O",
+          "B08M3LJX5H",
+          "B08822GWJV",
+          "B08HZ3YBPH",
+          "B092JB6FPY",
+          "B08TX2KN7L",
+          "B08SWF4FZ2"
+        ],
+        "31224": [
+          "B07HP6XKC6",
+          "B006Q8VAL8",
+          "B01NARXQ2E",
+          "B07FPFLGNL",
+          "B00CES5A60",
+          "B08753P4LZ",
+          "B01MU31H1P",
+          "0130085316",
+          "B07YFFGWR5",
+          "B07CQ5RQX9"
+        ],
+        "33633": [
+          "B07TG2VB9F",
+          "B07YG1C7D8",
+          "B07JCK13L4",
+          "B0753RX9VR",
+          "B09H42YXHC",
+          "B004RZL7UG",
+          "B07HHX8TNL",
+          "B0161N7XAO",
+          "B00EM9ZVAY",
+          "B00X1ASPGM"
+        ],
+        "38249": [
+          "1683258703",
+          "B08KSL2NGZ",
+          "B098GX2DDJ",
+          "B07TJKBT7T",
+          "B08BWTFMV4",
+          "1661380700",
+          "B00000JALK",
+          "B07WGWMTCG",
+          "B06XKKSPGG",
+          "B09BHVMCC3"
+        ],
+        "43240": [
+          "B08ZS57R32",
+          "B08LYB2GP9",
+          "B08KPYKNWZ",
+          "B08MJBJWLP",
+          "B08FT5QDWJ",
+          "B09BCW927H",
+          "B08L6GSP7S",
+          "B08LZYZ1FJ",
+          "B08MQ42Z6P",
+          "B08DKWQD8R"
+        ],
+        "61533": [
+          "B01M31TMH8",
+          "B01I5JVBZK",
+          "B084BPS1LS",
+          "B01MSTVEZN",
+          "B0837V9T36",
+          "B07QB8484Y",
+          "B00WGOY7O8",
+          "B079ZYKLFD",
+          "B07FNQ3DHK",
+          "B07QB8484X"
+        ]
+      }
+    },
+    "flat_faiss": {
+      "ids_recuperados": {
+        "13357": [
+          "B091BB18QV",
+          "B015FMZ4MQ",
+          "B07S852KTG",
+          "B07S946NHS",
+          "B091BWS8VF",
+          "B00YMT0IKW",
+          "B07S37RMMP",
+          "B00L2IQYWW",
+          "B07S4CB9VT",
+          "B00YMSZDZS"
+        ],
+        "18868": [
+          "B07VQJFQBD",
+          "B0714N7942",
+          "B07XBNRNZQ",
+          "B06X9WSSLL",
+          "B079FTG3Z7",
+          "B071RN7FHT",
+          "B07PL1648Y",
+          "B00CBSC9YE",
+          "B07S8V24XR",
+          "B079FXFQ7C"
+        ],
+        "28703": [
+          "B08FC69VMH",
+          "B08GYFBKD4",
+          "B083BM815K",
+          "B00O6T7N2O",
+          "B08M3LJX5H",
+          "B08822GWJV",
+          "B08HZ3YBPH",
+          "B092JB6FPY",
+          "B08TX2KN7L",
+          "B08SWF4FZ2"
+        ],
+        "31224": [
+          "B07HP6XKC6",
+          "B006Q8VAL8",
+          "B01NARXQ2E",
+          "B07FPFLGNL",
+          "B00CES5A60",
+          "B08753P4LZ",
+          "B01MU31H1P",
+          "0130085316",
+          "B07YFFGWR5",
+          "B07CQ5RQX9"
+        ],
+        "33633": [
+          "B07TG2VB9F",
+          "B07YG1C7D8",
+          "B07JCK13L4",
+          "B0753RX9VR",
+          "B09H42YXHC",
+          "B004RZL7UG",
+          "B07HHX8TNL",
+          "B0161N7XAO",
+          "B00EM9ZVAY",
+          "B00X1ASPGM"
+        ],
+        "38249": [
+          "1683258703",
+          "B08KSL2NGZ",
+          "B098GX2DDJ",
+          "B07TJKBT7T",
+          "B08BWTFMV4",
+          "1661380700",
+          "B00000JALK",
+          "B07WGWMTCG",
+          "B06XKKSPGG",
+          "B09BHVMCC3"
+        ],
+        "43240": [
+          "B08ZS57R32",
+          "B08LYB2GP9",
+          "B08KPYKNWZ",
+          "B08MJBJWLP",
+          "B08FT5QDWJ",
+          "B09BCW927H",
+          "B08L6GSP7S",
+          "B08LZYZ1FJ",
+          "B08MQ42Z6P",
+          "B08DKWQD8R"
+        ],
+        "61533": [
+          "B01M31TMH8",
+          "B01I5JVBZK",
+          "B084BPS1LS",
+          "B01MSTVEZN",
+          "B0837V9T36",
+          "B07QB8484Y",
+          "B00WGOY7O8",
+          "B079ZYKLFD",
+          "B07FNQ3DHK",
+          "B07QB8484X"
+        ]
+      }
+    }
+  },
+  "hnsw_verificacion": {
+    "indexed_vectors_count": 14848,
+    "points_count": 15000,
+    "fraccion_indexada": 0.9898666666666667,
+    "hay_perdida_ann_con_algun_ef": true,
+    "segmentos": [
+      {
+        "segment_type": "plain",
+        "num_vectors": 152,
+        "num_indexed_vectors": 0
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 4352,
+        "num_indexed_vectors": 4352
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 3840,
+        "num_indexed_vectors": 3840
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 3072,
+        "num_indexed_vectors": 3072
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 2048,
+        "num_indexed_vectors": 2048
+      },
+      {
+        "segment_type": "indexed",
+        "num_vectors": 1536,
+        "num_indexed_vectors": 1536
+      }
+    ],
+    "ann_at_10_con_ef_bajo": {
+      "1": 0.825,
+      "4": 0.825,
+      "16": 0.95
+    }
+  },
+  "configuracion_servidor": {
+    "status": "green",
+    "optimizer_status": "ok",
+    "points_count": 15000,
+    "indexed_vectors_count": 14848,
+    "segments_count": 6,
+    "recuento_exacto": 15000,
+    "config": {
+      "vectores": {
+        "size": 384,
+        "distance": "Cosine"
+      },
+      "hnsw": {
+        "m": 16,
+        "ef_construct": 100,
+        "full_scan_threshold_kb": 10
+      },
+      "indexing_threshold_kb": 1000
+    },
+    "payload_schema": {
+      "brand": "keyword"
+    }
+  },
+  "configuracion": {
+    "coleccion": "aurum_products",
+    "top_k": 10,
+    "hnsw_ef": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "calentamiento_rondas": 3,
+    "rondas": 25,
+    "busquedas_por_config": 200,
+    "latencias": "incluyen HTTP a Qdrant; no comparables con FAISS en proceso",
+    "oraculo": "FAISS IndexFlatIP, 1 hilo, sobre la caché de embeddings",
+    "coleccion_vacia_de_prueba": "aurum_products_prueba_vacia"
+  }
+}

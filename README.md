@@ -40,7 +40,7 @@ flowchart LR
 
 - Linux/WSL2, Python 3.12, [uv](https://docs.astral.sh/uv/), Docker con Compose.
 - GPU CUDA opcional (se usa si existe; si no, CPU).
-- Unos 3 GB de disco (entorno + modelo) y conexión la primera vez para descargar el modelo.
+- Unos 8 GB de disco libres: el entorno con PyTorch y las bibliotecas CUDA ocupa ≈5,6 GB (`uv sync`, incluso sin GPU), el modelo ≈0,5 GB, la imagen de Qdrant y el volumen unos cientos de MB. Hace falta conexión la primera vez (dependencias y modelo).
 
 ## Instalación
 
@@ -65,6 +65,10 @@ uv run aurum evaluar
 uv run aurum limpiar --listar
 ```
 
+En un equipo limpio, `ingesta` va primero: si no existe la caché de embeddings (`.cache/`, no versionada), la genera con el modelo y la guarda; `evaluar` solo lee esa caché.
+
+Comprobar la idempotencia: repetir `uv run aurum ingesta` imprime el mismo `Recuento exacto: 15000`, y `uv run aurum eventos` aplica dos veces los 24 eventos y confirma que el estado final no cambia.
+
 Otros comandos:
 
 ```bash
@@ -86,9 +90,9 @@ uv run aurum limpiar --coleccion aurum_prueba --confirmar
 | Paso | Tiempo |
 |---|---|
 | Carga del modelo en cada comando | ≈15 s |
-| Ingesta de 15.000 puntos (embeddings en caché) | ≈3 s (más la indexación) |
-| Eventos (24, dos pasadas) | <1 s por pasada |
-| `aurum evaluar` | 1–2 min |
+| `aurum ingesta` (embeddings en caché; incluye carga del modelo e indexación hasta `green`) | ≈25 s |
+| `aurum eventos` (carga del modelo, base y 2 pasadas de 24 eventos) | ≈25 s |
+| `aurum evaluar` | ≈30 s |
 | `uv run pytest` | ≈12 s |
 | Búsqueda en Qdrant, p50 / p95 | ≈2,7 / 3,3 ms |
 
@@ -112,7 +116,7 @@ uv run pytest
 | Falla la caché de embeddings | Se regenera sola con el modelo (necesita descargarlo la primera vez). |
 | `CUDA` no disponible | Se usa CPU automáticamente; solo es más lento. |
 | `limpiar` rechaza un nombre | Solo se borran colecciones `aurum_*`; la de referencia necesita `--permitir-referencia`. |
-| ANN@10 distinto entre ingestas | El grafo HNSW se reconstruye en cada ingesta; no reingestar tras generar los CSV finales. |
+| ANN@10 distinto entre ingestas | El grafo HNSW se reconstruye en cada ingesta y no es determinista (con `hnsw_ef=128` se han visto valores entre 0,988 y 1,0); no reingestar tras generar los CSV finales. |
 
 ## Datos y licencia
 

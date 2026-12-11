@@ -1,7 +1,7 @@
 [project]
 name = "aurum-market"
 version = "0.1.0"
-description = "Add your description here"
+description = "Búsqueda semántica y control de catálogo con embeddings multilingües, Qdrant y FAISS."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

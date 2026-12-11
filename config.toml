@@ -1,0 +1,42 @@
+[proyecto]
+nombre = "aurum-market"
+origen = "configuración unificada de entrega; la lee la CLI y evaluar nunca la modifica"
+
+[embeddings]
+modelo = "intfloat/multilingual-e5-small"
+dimension = 384
+batch_size = 32
+prefijo_pasaje = "passage: "
+prefijo_consulta = "query: "
+texto = "columna text"
+normalizados = true
+
+[qdrant]
+url = "http://localhost:6333"
+coleccion = "aurum_products"
+distancia = "Cosine"
+hnsw_m = 16
+hnsw_ef_construct = 100
+indexing_threshold_kb = 1000
+full_scan_threshold_kb = 10
+
+[busqueda]
+top_k = 10
+hnsw_ef = 128
+exacta = false
+
+[duplicados]
+regla = "solo_similitud"
+umbral_vectorial = 0.912363
+candidatos = 5
+prefijo_altas = "passage: "
+origen = "resultados/09_duplicados.json (calibrado con altas_desarrollo.csv)"
+
+[eventos]
+coleccion = "aurum_products_eventos"
+
+[seleccion]
+criterio = "hnsw_ef=128 fijado en esta entrega: era el menor ef con ANN@10 = 1.0 en la colección de prueba con full_scan_threshold=10 KB de la evaluación anterior (criterio sin latencias); no se vuelve a seleccionar"
+candidatos_hnsw_ef = [32, 64, 128, 256]
+datos = "consultas_desarrollo.csv y relevancias_desarrollo.csv"
+evaluado_sobre = "colección de referencia aurum_products (catálogo original completo, sin eventos aplicados)"

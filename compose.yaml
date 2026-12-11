@@ -1,0 +1,16 @@
+name: aurum-market
+
+services:
+  qdrant:
+    # Versión estable fijada (v1.20.3, 2026-12-01), compatible con qdrant-client 1.20.x.
+    image: qdrant/qdrant:v1.20.3
+    ports:
+      # Solo accesible desde esta máquina (REST); no se expone a la red.
+      - "127.0.0.1:6333:6333"
+    volumes:
+      # Almacenamiento persistente en un volumen gestionado por Docker.
+      - qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+
+volumes:
+  qdrant_storage:

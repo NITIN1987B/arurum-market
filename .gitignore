@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+
+# uv y entornos virtuales (uv.lock sí se versiona)
+.venv/
+
+# Cachés
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Windows
+*Zone.Identifier
+
+# Modelos descargados
+/models/
+/.models/
+*.safetensors
+*.onnx
+*.gguf
+*.pt
+
+# Almacenamiento local de Qdrant
+/qdrant_storage/
+/qdrant_data/
+/qdrant_snapshots/
+
+# Datos del profesorado (no se versionan)
+/datos/profesorado/
+
+# Temporales y salidas de prueba
+*.tmp
+*.log
+/salida*/

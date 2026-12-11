@@ -1,0 +1,514 @@
+{
+  "configuracion": {
+    "modelo": "intfloat/multilingual-e5-small",
+    "dimension": 384,
+    "metrica": "producto interno (coseno, vectores normalizados)",
+    "prefijo_pasaje": "passage: ",
+    "prefijo_consulta": "query: ",
+    "batch_size": 32,
+    "max_seq_length": 512,
+    "catalogo": "catalogo_productos.csv.gz",
+    "registros": 15000,
+    "consultas": "consultas_desarrollo.csv",
+    "n_consultas": 8,
+    "top_k": 10,
+    "hnsw": {
+      "M": 16,
+      "efConstruction": 100,
+      "efSearch": [
+        10,
+        32,
+        64
+      ]
+    },
+    "hilos_faiss": 1,
+    "calentamiento_rondas": 3,
+    "rondas_medidas": 25,
+    "busquedas_por_indice": 200
+  },
+  "entorno": {
+    "python": "3.12.3",
+    "so": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "faiss": "1.16.1",
+    "torch": "2.15.0+cu132",
+    "gpu": "NVIDIA GeForce RTX 2060"
+  },
+  "verificacion_embeddings": {
+    "forma": [
+      15000,
+      384
+    ],
+    "dtype": "float32",
+    "registros_catalogo": 15000,
+    "nan_o_inf": 0,
+    "norma_min": 0.9999998807907104,
+    "norma_max": 1.0000001192092896,
+    "inactivos": 0,
+    "brand_ausentes": 658,
+    "color_ausentes": 5609
+  },
+  "embeddings": {
+    "origen": "cache",
+    "segundos": 0.0
+  },
+  "metricas": {
+    "Flat": {
+      "construccion_ms": 3.273088999776519,
+      "ann_at_10": 1.0,
+      "ann_at_10_por_consulta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latencia_p50_ms": 1.0207260002061957,
+      "latencia_p95_ms": 1.6263873494608558
+    },
+    "HNSW_ef10": {
+      "construccion_ms": 2201.6913790002945,
+      "ann_at_10": 0.8374999999999999,
+      "ann_at_10_por_consulta": [
+        0.7,
+        1.0,
+        1.0,
+        0.9,
+        0.9,
+        0.2,
+        1.0,
+        1.0
+      ],
+      "latencia_p50_ms": 0.018517499938752735,
+      "latencia_p95_ms": 0.025591799976609764
+    },
+    "HNSW_ef32": {
+      "construccion_ms": 2201.6913790002945,
+      "ann_at_10": 0.875,
+      "ann_at_10_por_consulta": [
+        0.9,
+        1.0,
+        1.0,
+        0.9,
+        1.0,
+        0.2,
+        1.0,
+        1.0
+      ],
+      "latencia_p50_ms": 0.04523050029092701,
+      "latencia_p95_ms": 0.07013804956841335
+    },
+    "HNSW_ef64": {
+      "construccion_ms": 2201.6913790002945,
+      "ann_at_10": 0.875,
+      "ann_at_10_por_consulta": [
+        0.9,
+        1.0,
+        1.0,
+        0.9,
+        1.0,
+        0.2,
+        1.0,
+        1.0
+      ],
+      "latencia_p50_ms": 0.09045099977811333,
+      "latencia_p95_ms": 0.16059004983617325
+    }
+  },
+  "ids_recuperados": {
+    "Flat": {
+      "13357": [
+        "B091BB18QV",
+        "B015FMZ4MQ",
+        "B07S852KTG",
+        "B07S946NHS",
+        "B091BWS8VF",
+        "B00YMT0IKW",
+        "B07S37RMMP",
+        "B00L2IQYWW",
+        "B07S4CB9VT",
+        "B00YMSZDZS"
+      ],
+      "18868": [
+        "B07VQJFQBD",
+        "B0714N7942",
+        "B07XBNRNZQ",
+        "B06X9WSSLL",
+        "B079FTG3Z7",
+        "B071RN7FHT",
+        "B07PL1648Y",
+        "B00CBSC9YE",
+        "B07S8V24XR",
+        "B079FXFQ7C"
+      ],
+      "28703": [
+        "B08FC69VMH",
+        "B08GYFBKD4",
+        "B083BM815K",
+        "B00O6T7N2O",
+        "B08M3LJX5H",
+        "B08822GWJV",
+        "B08HZ3YBPH",
+        "B092JB6FPY",
+        "B08TX2KN7L",
+        "B08SWF4FZ2"
+      ],
+      "31224": [
+        "B07HP6XKC6",
+        "B006Q8VAL8",
+        "B01NARXQ2E",
+        "B07FPFLGNL",
+        "B00CES5A60",
+        "B08753P4LZ",
+        "B01MU31H1P",
+        "0130085316",
+        "B07YFFGWR5",
+        "B07CQ5RQX9"
+      ],
+      "33633": [
+        "B07TG2VB9F",
+        "B07YG1C7D8",
+        "B07JCK13L4",
+        "B0753RX9VR",
+        "B09H42YXHC",
+        "B004RZL7UG",
+        "B07HHX8TNL",
+        "B0161N7XAO",
+        "B00EM9ZVAY",
+        "B00X1ASPGM"
+      ],
+      "38249": [
+        "1683258703",
+        "B08KSL2NGZ",
+        "B098GX2DDJ",
+        "B07TJKBT7T",
+        "B08BWTFMV4",
+        "1661380700",
+        "B00000JALK",
+        "B07WGWMTCG",
+        "B06XKKSPGG",
+        "B09BHVMCC3"
+      ],
+      "43240": [
+        "B08ZS57R32",
+        "B08LYB2GP9",
+        "B08KPYKNWZ",
+        "B08MJBJWLP",
+        "B08FT5QDWJ",
+        "B09BCW927H",
+        "B08L6GSP7S",
+        "B08LZYZ1FJ",
+        "B08MQ42Z6P",
+        "B08DKWQD8R"
+      ],
+      "61533": [
+        "B01M31TMH8",
+        "B01I5JVBZK",
+        "B084BPS1LS",
+        "B01MSTVEZN",
+        "B0837V9T36",
+        "B07QB8484Y",
+        "B00WGOY7O8",
+        "B079ZYKLFD",
+        "B07FNQ3DHK",
+        "B07QB8484X"
+      ]
+    },
+    "HNSW_ef10": {
+      "13357": [
+        "B015FMZ4MQ",
+        "B07S852KTG",
+        "B07S946NHS",
+        "B00YMT0IKW",
+        "B07S37RMMP",
+        "B07S4CB9VT",
+        "B00YMSZDZS",
+        "B078WV3BL1",
+        "B00T9Y8TQA",
+        "B07BFFKCHC"
+      ],
+      "18868": [
+        "B07VQJFQBD",
+        "B0714N7942",
+        "B07XBNRNZQ",
+        "B06X9WSSLL",
+        "B079FTG3Z7",
+        "B071RN7FHT",
+        "B07PL1648Y",
+        "B00CBSC9YE",
+        "B07S8V24XR",
+        "B079FXFQ7C"
+      ],
+      "28703": [
+        "B08FC69VMH",
+        "B08GYFBKD4",
+        "B083BM815K",
+        "B00O6T7N2O",
+        "B08M3LJX5H",
+        "B08822GWJV",
+        "B08HZ3YBPH",
+        "B092JB6FPY",
+        "B08TX2KN7L",
+        "B08SWF4FZ2"
+      ],
+      "31224": [
+        "B07HP6XKC6",
+        "B006Q8VAL8",
+        "B01NARXQ2E",
+        "B07FPFLGNL",
+        "B00CES5A60",
+        "B08753P4LZ",
+        "B01MU31H1P",
+        "B07YFFGWR5",
+        "B07CQ5RQX9",
+        "B00W2BD1KG"
+      ],
+      "33633": [
+        "B07YG1C7D8",
+        "B07JCK13L4",
+        "B0753RX9VR",
+        "B09H42YXHC",
+        "B004RZL7UG",
+        "B07HHX8TNL",
+        "B0161N7XAO",
+        "B00EM9ZVAY",
+        "B00X1ASPGM",
+        "B08JCX3CJP"
+      ],
+      "38249": [
+        "B08BWTFMV4",
+        "B09BHVMCC3",
+        "B082HHF983",
+        "B07WV31K2S",
+        "B07WLWYNF3",
+        "B08BW3VNGT",
+        "B07N2BQXS8",
+        "B091T4NPSM",
+        "B0919CQY93",
+        "B07DSYQ17F"
+      ],
+      "43240": [
+        "B08ZS57R32",
+        "B08LYB2GP9",
+        "B08KPYKNWZ",
+        "B08MJBJWLP",
+        "B08FT5QDWJ",
+        "B09BCW927H",
+        "B08L6GSP7S",
+        "B08LZYZ1FJ",
+        "B08MQ42Z6P",
+        "B08DKWQD8R"
+      ],
+      "61533": [
+        "B01M31TMH8",
+        "B01I5JVBZK",
+        "B084BPS1LS",
+        "B01MSTVEZN",
+        "B0837V9T36",
+        "B07QB8484Y",
+        "B00WGOY7O8",
+        "B079ZYKLFD",
+        "B07FNQ3DHK",
+        "B07QB8484X"
+      ]
+    },
+    "HNSW_ef32": {
+      "13357": [
+        "B091BB18QV",
+        "B015FMZ4MQ",
+        "B07S852KTG",
+        "B07S946NHS",
+        "B091BWS8VF",
+        "B00YMT0IKW",
+        "B07S37RMMP",
+        "B07S4CB9VT",
+        "B00YMSZDZS",
+        "B078WV3BL1"
+      ],
+      "18868": [
+        "B07VQJFQBD",
+        "B0714N7942",
+        "B07XBNRNZQ",
+        "B06X9WSSLL",
+        "B079FTG3Z7",
+        "B071RN7FHT",
+        "B07PL1648Y",
+        "B00CBSC9YE",
+        "B07S8V24XR",
+        "B079FXFQ7C"
+      ],
+      "28703": [
+        "B08FC69VMH",
+        "B08GYFBKD4",
+        "B083BM815K",
+        "B00O6T7N2O",
+        "B08M3LJX5H",
+        "B08822GWJV",
+        "B08HZ3YBPH",
+        "B092JB6FPY",
+        "B08TX2KN7L",
+        "B08SWF4FZ2"
+      ],
+      "31224": [
+        "B07HP6XKC6",
+        "B006Q8VAL8",
+        "B01NARXQ2E",
+        "B07FPFLGNL",
+        "B00CES5A60",
+        "B08753P4LZ",
+        "B01MU31H1P",
+        "B07YFFGWR5",
+        "B07CQ5RQX9",
+        "B00W2BD1KG"
+      ],
+      "33633": [
+        "B07TG2VB9F",
+        "B07YG1C7D8",
+        "B07JCK13L4",
+        "B0753RX9VR",
+        "B09H42YXHC",
+        "B004RZL7UG",
+        "B07HHX8TNL",
+        "B0161N7XAO",
+        "B00EM9ZVAY",
+        "B00X1ASPGM"
+      ],
+      "38249": [
+        "B08BWTFMV4",
+        "B09BHVMCC3",
+        "B00CWZRPWW",
+        "B082HHF983",
+        "B06XXH7Z62",
+        "B07WV31K2S",
+        "B07WLWYNF3",
+        "B073D4XZB6",
+        "B08BW3VNGT",
+        "B07NFK1HV6"
+      ],
+      "43240": [
+        "B08ZS57R32",
+        "B08LYB2GP9",
+        "B08KPYKNWZ",
+        "B08MJBJWLP",
+        "B08FT5QDWJ",
+        "B09BCW927H",
+        "B08L6GSP7S",
+        "B08LZYZ1FJ",
+        "B08MQ42Z6P",
+        "B08DKWQD8R"
+      ],
+      "61533": [
+        "B01M31TMH8",
+        "B01I5JVBZK",
+        "B084BPS1LS",
+        "B01MSTVEZN",
+        "B0837V9T36",
+        "B07QB8484Y",
+        "B00WGOY7O8",
+        "B079ZYKLFD",
+        "B07FNQ3DHK",
+        "B07QB8484X"
+      ]
+    },
+    "HNSW_ef64": {
+      "13357": [
+        "B091BB18QV",
+        "B015FMZ4MQ",
+        "B07S852KTG",
+        "B07S946NHS",
+        "B091BWS8VF",
+        "B00YMT0IKW",
+        "B07S37RMMP",
+        "B07S4CB9VT",
+        "B00YMSZDZS",
+        "B078WV3BL1"
+      ],
+      "18868": [
+        "B07VQJFQBD",
+        "B0714N7942",
+        "B07XBNRNZQ",
+        "B06X9WSSLL",
+        "B079FTG3Z7",
+        "B071RN7FHT",
+        "B07PL1648Y",
+        "B00CBSC9YE",
+        "B07S8V24XR",
+        "B079FXFQ7C"
+      ],
+      "28703": [
+        "B08FC69VMH",
+        "B08GYFBKD4",
+        "B083BM815K",
+        "B00O6T7N2O",
+        "B08M3LJX5H",
+        "B08822GWJV",
+        "B08HZ3YBPH",
+        "B092JB6FPY",
+        "B08TX2KN7L",
+        "B08SWF4FZ2"
+      ],
+      "31224": [
+        "B07HP6XKC6",
+        "B006Q8VAL8",
+        "B01NARXQ2E",
+        "B07FPFLGNL",
+        "B00CES5A60",
+        "B08753P4LZ",
+        "B01MU31H1P",
+        "B07YFFGWR5",
+        "B07CQ5RQX9",
+        "B00W2BD1KG"
+      ],
+      "33633": [
+        "B07TG2VB9F",
+        "B07YG1C7D8",
+        "B07JCK13L4",
+        "B0753RX9VR",
+        "B09H42YXHC",
+        "B004RZL7UG",
+        "B07HHX8TNL",
+        "B0161N7XAO",
+        "B00EM9ZVAY",
+        "B00X1ASPGM"
+      ],
+      "38249": [
+        "B08BWTFMV4",
+        "B09BHVMCC3",
+        "B00CWZRPWW",
+        "B082HHF983",
+        "B00Y0Q1DLK",
+        "B06XXH7Z62",
+        "B07WV31K2S",
+        "B097HLYDF4",
+        "B07WLWYNF3",
+        "B073D4XZB6"
+      ],
+      "43240": [
+        "B08ZS57R32",
+        "B08LYB2GP9",
+        "B08KPYKNWZ",
+        "B08MJBJWLP",
+        "B08FT5QDWJ",
+        "B09BCW927H",
+        "B08L6GSP7S",
+        "B08LZYZ1FJ",
+        "B08MQ42Z6P",
+        "B08DKWQD8R"
+      ],
+      "61533": [
+        "B01M31TMH8",
+        "B01I5JVBZK",
+        "B084BPS1LS",
+        "B01MSTVEZN",
+        "B0837V9T36",
+        "B07QB8484Y",
+        "B00WGOY7O8",
+        "B079ZYKLFD",
+        "B07FNQ3DHK",
+        "B07QB8484X"
+      ]
+    }
+  }
+}

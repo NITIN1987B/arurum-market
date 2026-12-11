@@ -1,0 +1,211 @@
+{
+  "consulta_id": "38249",
+  "consulta_texto": "estantes sin taladro habitacion",
+  "ids": {
+    "cache_alineada_con_catalogo": true,
+    "product_id_unicos": true,
+    "flat_igual_a_numpy": true
+  },
+  "metrica": {
+    "flat_es_producto_interno": true,
+    "hnsw_es_producto_interno": true,
+    "norma_consulta": 1.0,
+    "norma_matriz_min": 0.9999998807907104,
+    "norma_matriz_max": 1.0000001192092896,
+    "hnsw_ntotal": 15000,
+    "hnsw_nivel_maximo": 3
+  },
+  "empates": {
+    "score_puesto_10": 0.8490800261497498,
+    "score_puesto_11": 0.8490253686904907,
+    "hueco_10_11": 5.46574592590332e-05,
+    "vecinos_a_menos_de_1e-6_del_corte": 1,
+    "textos_repetidos_en_top_20": 0,
+    "scores_top_10": [
+      0.8716410398483276,
+      0.859485924243927,
+      0.8585972189903259,
+      0.8551062941551208,
+      0.8539201617240906,
+      0.8537601232528687,
+      0.8516477942466736,
+      0.8499236106872559,
+      0.8491600155830383,
+      0.8490800261497498
+    ]
+  },
+  "efSearch_consulta": [
+    {
+      "efSearch_pedido": 10,
+      "efSearch_leido_del_indice": 10,
+      "ann_at_10": 0.2,
+      "igual_con_parametro_por_busqueda": true,
+      "product_ids": [
+        "B08BWTFMV4",
+        "B09BHVMCC3",
+        "B082HHF983",
+        "B07WV31K2S",
+        "B07WLWYNF3",
+        "B08BW3VNGT",
+        "B07N2BQXS8",
+        "B091T4NPSM",
+        "B0919CQY93",
+        "B07DSYQ17F"
+      ]
+    },
+    {
+      "efSearch_pedido": 32,
+      "efSearch_leido_del_indice": 32,
+      "ann_at_10": 0.2,
+      "igual_con_parametro_por_busqueda": true,
+      "product_ids": [
+        "B08BWTFMV4",
+        "B09BHVMCC3",
+        "B00CWZRPWW",
+        "B082HHF983",
+        "B06XXH7Z62",
+        "B07WV31K2S",
+        "B07WLWYNF3",
+        "B073D4XZB6",
+        "B08BW3VNGT",
+        "B07NFK1HV6"
+      ]
+    },
+    {
+      "efSearch_pedido": 64,
+      "efSearch_leido_del_indice": 64,
+      "ann_at_10": 0.2,
+      "igual_con_parametro_por_busqueda": true,
+      "product_ids": [
+        "B08BWTFMV4",
+        "B09BHVMCC3",
+        "B00CWZRPWW",
+        "B082HHF983",
+        "B00Y0Q1DLK",
+        "B06XXH7Z62",
+        "B07WV31K2S",
+        "B097HLYDF4",
+        "B07WLWYNF3",
+        "B073D4XZB6"
+      ]
+    },
+    {
+      "efSearch_pedido": 128,
+      "efSearch_leido_del_indice": 128,
+      "ann_at_10": 0.2,
+      "igual_con_parametro_por_busqueda": true,
+      "product_ids": [
+        "B08BWTFMV4",
+        "B09BHVMCC3",
+        "B00CWZRPWW",
+        "B082HHF983",
+        "B00Y0Q1DLK",
+        "B08ND2CNQL",
+        "B06XXH7Z62",
+        "B07WV31K2S",
+        "B097HLYDF4",
+        "B07WLWYNF3"
+      ]
+    },
+    {
+      "efSearch_pedido": 256,
+      "efSearch_leido_del_indice": 256,
+      "ann_at_10": 1.0,
+      "igual_con_parametro_por_busqueda": true,
+      "product_ids": [
+        "1683258703",
+        "B08KSL2NGZ",
+        "B098GX2DDJ",
+        "B07TJKBT7T",
+        "B08BWTFMV4",
+        "1661380700",
+        "B00000JALK",
+        "B07WGWMTCG",
+        "B06XKKSPGG",
+        "B09BHVMCC3"
+      ]
+    },
+    {
+      "efSearch_pedido": 15000,
+      "efSearch_leido_del_indice": 15000,
+      "ann_at_10": 1.0,
+      "igual_con_parametro_por_busqueda": true,
+      "product_ids": [
+        "1683258703",
+        "B08KSL2NGZ",
+        "B098GX2DDJ",
+        "B07TJKBT7T",
+        "B08BWTFMV4",
+        "1661380700",
+        "B00000JALK",
+        "B07WGWMTCG",
+        "B06XKKSPGG",
+        "B09BHVMCC3"
+      ]
+    }
+  ],
+  "exactos_product_ids": [
+    "1683258703",
+    "B08KSL2NGZ",
+    "B098GX2DDJ",
+    "B07TJKBT7T",
+    "B08BWTFMV4",
+    "1661380700",
+    "B00000JALK",
+    "B07WGWMTCG",
+    "B06XKKSPGG",
+    "B09BHVMCC3"
+  ],
+  "ann_at_10_todas_las_consultas": {
+    "10": {
+      "13357": 0.7,
+      "18868": 1.0,
+      "28703": 1.0,
+      "31224": 0.9,
+      "33633": 0.9,
+      "38249": 0.2,
+      "43240": 1.0,
+      "61533": 1.0
+    },
+    "32": {
+      "13357": 0.9,
+      "18868": 1.0,
+      "28703": 1.0,
+      "31224": 0.9,
+      "33633": 1.0,
+      "38249": 0.2,
+      "43240": 1.0,
+      "61533": 1.0
+    },
+    "64": {
+      "13357": 0.9,
+      "18868": 1.0,
+      "28703": 1.0,
+      "31224": 0.9,
+      "33633": 1.0,
+      "38249": 0.2,
+      "43240": 1.0,
+      "61533": 1.0
+    },
+    "128": {
+      "13357": 1.0,
+      "18868": 1.0,
+      "28703": 1.0,
+      "31224": 0.9,
+      "33633": 1.0,
+      "38249": 0.2,
+      "43240": 1.0,
+      "61533": 1.0
+    },
+    "256": {
+      "13357": 1.0,
+      "18868": 1.0,
+      "28703": 1.0,
+      "31224": 1.0,
+      "33633": 1.0,
+      "38249": 1.0,
+      "43240": 1.0,
+      "61533": 1.0
+    }
+  }
+}

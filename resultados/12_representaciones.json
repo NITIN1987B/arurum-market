@@ -1,0 +1,901 @@
+{
+  "configuracion": {
+    "modelo": "intfloat/multilingual-e5-small",
+    "prefijo_pasaje": "passage: ",
+    "prefijo_consulta": "query: ",
+    "normalizados": true,
+    "indice": "FAISS IndexFlatIP",
+    "productos": 15000,
+    "consultas": 8
+  },
+  "tiempos": {
+    "text_segundos": 72.83,
+    "text_origen": "medición anterior (generación original con CUDA, no repetida)",
+    "title_segundos": 13.64,
+    "title_origen": "medido en esta ejecución"
+  },
+  "media": {
+    "text": {
+      "ndcg_at_10": 0.5333070150658129,
+      "ndcg_condensado": 0.5932500520192023,
+      "recall_at_10": 0.20505730828311475,
+      "mrr_at_10": 0.7125,
+      "judged_at_10": 0.55,
+      "techo_recall": 0.5188024341250148
+    },
+    "title": {
+      "ndcg_at_10": 0.4395446699478303,
+      "ndcg_condensado": 0.4681810312720753,
+      "recall_at_10": 0.1625088621056363,
+      "mrr_at_10": 0.625,
+      "judged_at_10": 0.44999999999999996,
+      "techo_recall": 0.5188024341250148
+    }
+  },
+  "por_consulta": {
+    "text": {
+      "13357": {
+        "ndcg_at_10": 0.6278294894379945,
+        "ndcg_condensado": 0.6787806425578297,
+        "recall_at_10": 0.22580645161290322,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.7,
+        "techo_recall": 0.3225806451612903,
+        "relevantes_total": 31
+      },
+      "18868": {
+        "ndcg_at_10": 0.3147087763301357,
+        "ndcg_condensado": 0.4572235420243386,
+        "recall_at_10": 0.3333333333333333,
+        "mrr_at_10": 0.5,
+        "judged_at_10": 0.4,
+        "techo_recall": 1.0,
+        "relevantes_total": 9
+      },
+      "28703": {
+        "ndcg_at_10": 0.8357804136936718,
+        "ndcg_condensado": 0.8701249883466592,
+        "recall_at_10": 0.20512820512820512,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.8,
+        "techo_recall": 0.2564102564102564,
+        "relevantes_total": 39
+      },
+      "31224": {
+        "ndcg_at_10": 0.43719209802327536,
+        "ndcg_condensado": 0.4787355958523025,
+        "recall_at_10": 0.2,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.3,
+        "techo_recall": 0.6666666666666666,
+        "relevantes_total": 15
+      },
+      "33633": {
+        "ndcg_at_10": 0.0,
+        "ndcg_condensado": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "judged_at_10": 0.0,
+        "techo_recall": 1.0,
+        "relevantes_total": 4
+      },
+      "38249": {
+        "ndcg_at_10": 0.1487639058405727,
+        "ndcg_condensado": 0.3589542101716347,
+        "recall_at_10": 0.05714285714285714,
+        "mrr_at_10": 0.2,
+        "judged_at_10": 0.2,
+        "techo_recall": 0.2857142857142857,
+        "relevantes_total": 35
+      },
+      "43240": {
+        "ndcg_at_10": 0.9021814372008532,
+        "ndcg_condensado": 0.9021814372008532,
+        "recall_at_10": 0.2857142857142857,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 1.0,
+        "techo_recall": 0.2857142857142857,
+        "relevantes_total": 35
+      },
+      "61533": {
+        "ndcg_at_10": 1.0,
+        "ndcg_condensado": 1.0,
+        "recall_at_10": 0.3333333333333333,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 1.0,
+        "techo_recall": 0.3333333333333333,
+        "relevantes_total": 30
+      }
+    },
+    "title": {
+      "13357": {
+        "ndcg_at_10": 0.4435392433136065,
+        "ndcg_condensado": 0.5058741851039612,
+        "recall_at_10": 0.0967741935483871,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.3,
+        "techo_recall": 0.3225806451612903,
+        "relevantes_total": 31
+      },
+      "18868": {
+        "ndcg_at_10": 0.3124954960493113,
+        "ndcg_condensado": 0.3393408323780377,
+        "recall_at_10": 0.3333333333333333,
+        "mrr_at_10": 0.5,
+        "judged_at_10": 0.6,
+        "techo_recall": 1.0,
+        "relevantes_total": 9
+      },
+      "28703": {
+        "ndcg_at_10": 0.7605591431973848,
+        "ndcg_condensado": 0.8006937664098819,
+        "recall_at_10": 0.1794871794871795,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.7,
+        "techo_recall": 0.2564102564102564,
+        "relevantes_total": 39
+      },
+      "31224": {
+        "ndcg_at_10": 0.22947460887813947,
+        "ndcg_condensado": 0.32344016440269563,
+        "recall_at_10": 0.13333333333333333,
+        "mrr_at_10": 0.5,
+        "judged_at_10": 0.2,
+        "techo_recall": 0.6666666666666666,
+        "relevantes_total": 15
+      },
+      "33633": {
+        "ndcg_at_10": 0.0,
+        "ndcg_condensado": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "judged_at_10": 0.0,
+        "techo_recall": 1.0,
+        "relevantes_total": 4
+      },
+      "38249": {
+        "ndcg_at_10": 0.0,
+        "ndcg_condensado": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "judged_at_10": 0.0,
+        "techo_recall": 0.2857142857142857,
+        "relevantes_total": 35
+      },
+      "43240": {
+        "ndcg_at_10": 0.8339096563431521,
+        "ndcg_condensado": 0.8397200900809776,
+        "recall_at_10": 0.2571428571428571,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.9,
+        "techo_recall": 0.2857142857142857,
+        "relevantes_total": 35
+      },
+      "61533": {
+        "ndcg_at_10": 0.9363792118010482,
+        "ndcg_condensado": 0.9363792118010482,
+        "recall_at_10": 0.3,
+        "mrr_at_10": 1.0,
+        "judged_at_10": 0.9,
+        "techo_recall": 0.3333333333333333,
+        "relevantes_total": 30
+      }
+    }
+  },
+  "diferencias_por_consulta": {
+    "13357": {
+      "texto": "base tapizada 160x200 sin patas",
+      "solape_top10": 0.5,
+      "ndcg_text": 0.6278294894379945,
+      "ndcg_title": 0.4435392433136065,
+      "judged_text": 0.7,
+      "judged_title": 0.3,
+      "solo_title": [
+        {
+          "product_id": "B01MV80F5C",
+          "esci": "E",
+          "titulo": "Ventadecolchones - Base Tapizada Modelo Drago con Sistema Antiruido Si"
+        },
+        {
+          "product_id": "B07KGJLV7K",
+          "esci": "sin juicio",
+          "titulo": "Jardin202 - Tubo Goteo 16 mm - 400 Metros Sin Gotero"
+        },
+        {
+          "product_id": "B07CXLHYBZ",
+          "esci": "sin juicio",
+          "titulo": "Jardin202 - Tubo Goteo 12 mm - 100 Metros Sin Gotero"
+        },
+        {
+          "product_id": "B0749RNYJ6",
+          "esci": "sin juicio",
+          "titulo": "Amazon Basics Curtain, Negro, 66 x 150 cm"
+        },
+        {
+          "product_id": "B00CWZRPWW",
+          "esci": "sin juicio",
+          "titulo": "ARTICULOS SIN MARCA PREDETERM 2-0083 Rueda"
+        }
+      ],
+      "solo_text": [
+        {
+          "product_id": "B07S946NHS",
+          "esci": "S",
+          "titulo": "HOGAR24 ES Base tapizada 135 x 190 Reforzada sin Patas, tapizado 3D Co"
+        },
+        {
+          "product_id": "B00YMT0IKW",
+          "esci": "S",
+          "titulo": "Base Tapizada Con Tejido 3D y Válculas de Transpiración y 6 Patas De M"
+        },
+        {
+          "product_id": "B07S37RMMP",
+          "esci": "S",
+          "titulo": "HOGAR24 ES Base tapizada 150 x 190 Reforzada con 7 Patas metálicas Alt"
+        },
+        {
+          "product_id": "B07S4CB9VT",
+          "esci": "S",
+          "titulo": "HOGAR24 ES Base tapizada 90 x 190 Reforzada con 6 Patas metálicas Alto"
+        },
+        {
+          "product_id": "B00YMSZDZS",
+          "esci": "S",
+          "titulo": "HOGAR24 Base TAPIZADA con Tejido 3D Y VÁLVULAS DE TRANSPIRACIÓN Y 6 Pa"
+        }
+      ]
+    },
+    "18868": {
+      "texto": "botines marrones mujer tacon medio",
+      "solape_top10": 0.4,
+      "ndcg_text": 0.3147087763301357,
+      "ndcg_title": 0.3124954960493113,
+      "judged_text": 0.4,
+      "judged_title": 0.6,
+      "solo_title": [
+        {
+          "product_id": "B07H97VGBP",
+          "esci": "E",
+          "titulo": "Logobeing Botines Mujer Tacon Invierno Planos Tacon Ancho Piel Botas d"
+        },
+        {
+          "product_id": "B071P9Y9GD",
+          "esci": "I",
+          "titulo": "find. Botas de Tacón por Encima de la Rodilla Stretch Mujer, negro, 39"
+        },
+        {
+          "product_id": "B072FRGG6S",
+          "esci": "I",
+          "titulo": "find. Botas de Tacón por Encima de la Rodilla Stretch de Terciopelo Mu"
+        },
+        {
+          "product_id": "B07JZ62WYD",
+          "esci": "sin juicio",
+          "titulo": "Logobeing Zapatos de Tacón Alto Botas Mujer Invierno Martain Boot Zapa"
+        },
+        {
+          "product_id": "B07NW4S3HM",
+          "esci": "sin juicio",
+          "titulo": "Marco Tozzi 2-2-25358-23, Botines Mujer, Azul (Dk.Navy Combi 888), 38 "
+        },
+        {
+          "product_id": "B07MVR71LL",
+          "esci": "sin juicio",
+          "titulo": "Mtng 58623 Napa Negro Serpiente Blanco-Negro MTNG Botin para Mujer Muj"
+        }
+      ],
+      "solo_text": [
+        {
+          "product_id": "B07VQJFQBD",
+          "esci": "sin juicio",
+          "titulo": "Alpe 43721119 - Botines Mujer Marrón Talla 41"
+        },
+        {
+          "product_id": "B07XBNRNZQ",
+          "esci": "sin juicio",
+          "titulo": "Botín Alpe 4517 Marrón para Mujer 39 marrón"
+        },
+        {
+          "product_id": "B06X9WSSLL",
+          "esci": "S",
+          "titulo": "find. Buck, Botas para Mujer, Marrón (Brown 03), 40 EU"
+        },
+        {
+          "product_id": "B07PL1648Y",
+          "esci": "sin juicio",
+          "titulo": "XTI 35120, Botines Mujer, Marrón (Camel Camel), 41 EU"
+        },
+        {
+          "product_id": "B00CBSC9YE",
+          "esci": "sin juicio",
+          "titulo": "ara München-St-Gor-Tex, Botas de Nieve para Mujer, Marrón (Caffee/Natu"
+        },
+        {
+          "product_id": "B07S8V24XR",
+          "esci": "sin juicio",
+          "titulo": "BRONX Botines de Cuero Real botín Moderno para Mujer con Hebillas y Ta"
+        }
+      ]
+    },
+    "28703": {
+      "texto": "convertibles 2 en 1 portátil tactil",
+      "solape_top10": 0.7,
+      "ndcg_text": 0.8357804136936718,
+      "ndcg_title": 0.7605591431973848,
+      "judged_text": 0.8,
+      "judged_title": 0.7,
+      "solo_title": [
+        {
+          "product_id": "B07XT5ZSJD",
+          "esci": "E",
+          "titulo": "BMAX Y13 2 en 1 Ordenador portátil, táctil Convertible Notebook de 13."
+        },
+        {
+          "product_id": "B08V54D9JP",
+          "esci": "E",
+          "titulo": "Acer Chromebook Spin 513 CP513-1H - Ordenador Portátil 2 en 1 Converti"
+        },
+        {
+          "product_id": "B077NHFMM4",
+          "esci": "sin juicio",
+          "titulo": "HP Pavilion x360 14-ba138ns - Portátil convertible táctil 14\" FullHD ("
+        }
+      ],
+      "solo_text": [
+        {
+          "product_id": "B08GYFBKD4",
+          "esci": "E",
+          "titulo": "Ordenadores Portatiles, iProda 360°Pantalla Táctil, Portátil Convertib"
+        },
+        {
+          "product_id": "B08TX2KN7L",
+          "esci": "E",
+          "titulo": "Lenovo IdeaPad Flex 3 Chromebook - Portátil táctil convertible 11.6\" H"
+        },
+        {
+          "product_id": "B08SWF4FZ2",
+          "esci": "E",
+          "titulo": "Acer Spin 3 SP314-21-R572 - Ordenador Portátil Táctil 14\" Full HD Slim"
+        }
+      ]
+    },
+    "31224": {
+      "texto": "cámaras bridge baratas",
+      "solape_top10": 0.5,
+      "ndcg_text": 0.43719209802327536,
+      "ndcg_title": 0.22947460887813947,
+      "judged_text": 0.3,
+      "judged_title": 0.2,
+      "solo_title": [
+        {
+          "product_id": "B01869TZ70",
+          "esci": "sin juicio",
+          "titulo": "Bright Starts, Llaves Mordedores"
+        },
+        {
+          "product_id": "B091284CCX",
+          "esci": "sin juicio",
+          "titulo": "Tuo3eu Cámara de Marcha atrás y 7 Pulgadas TFT LCD Monitor + IP68 Resi"
+        },
+        {
+          "product_id": "B07QD59N5H",
+          "esci": "sin juicio",
+          "titulo": "Marvel Brick-Estuche Portatodo Cuadrado HS"
+        },
+        {
+          "product_id": "B07YY3ZWCP",
+          "esci": "sin juicio",
+          "titulo": "Vannico Camara Fotos, Camara para Niños Cámaras de Video para niños Cá"
+        },
+        {
+          "product_id": "B089M8K16G",
+          "esci": "sin juicio",
+          "titulo": "Camara Espia Oculta Sumergible, NIYPS 1080P HD Mini Camaras de Vigilan"
+        }
+      ],
+      "solo_text": [
+        {
+          "product_id": "B07HP6XKC6",
+          "esci": "E",
+          "titulo": "Canon PowerShot SX70 HS - Cámara bridge de 20.3 MP (zoom óptico de 65x"
+        },
+        {
+          "product_id": "B07FPFLGNL",
+          "esci": "sin juicio",
+          "titulo": "D-Link DCS-2802KT-EU - Kit de cámaras Wifi a batería recargable (sin c"
+        },
+        {
+          "product_id": "B08753P4LZ",
+          "esci": "sin juicio",
+          "titulo": "Fujifilm Instax Mini 9 - Cámara instantanea, Morado + Pack de 20 pelíc"
+        },
+        {
+          "product_id": "0130085316",
+          "esci": "sin juicio",
+          "titulo": "Blackboard Premium Access Code Card"
+        },
+        {
+          "product_id": "B07YFFGWR5",
+          "esci": "sin juicio",
+          "titulo": "K KYUER 95Wh 6600mAh BP-95 V-Mount V-Lock cámara Batería and Adapter p"
+        }
+      ]
+    },
+    "33633": {
+      "texto": "disfraz halloween talla grande hombre",
+      "solape_top10": 0.2,
+      "ndcg_text": 0.0,
+      "ndcg_title": 0.0,
+      "judged_text": 0.0,
+      "judged_title": 0.0,
+      "solo_title": [
+        {
+          "product_id": "B07NY97H69",
+          "esci": "sin juicio",
+          "titulo": "Larga Capa de Vampiro Diablo de Terciopelo con Capucha para Disfraz de"
+        },
+        {
+          "product_id": "B07Z87ZBFZ",
+          "esci": "sin juicio",
+          "titulo": "Oyria Disfraz de Cosplay Unisex para niños La Casa De Papel con máscar"
+        },
+        {
+          "product_id": "B01AI50JI4",
+          "esci": "sin juicio",
+          "titulo": "ATOSA Disfraz de Escocesa, de Mujer, Adulto. Talla única. Incluye: Ves"
+        },
+        {
+          "product_id": "B07X9XZNQS",
+          "esci": "sin juicio",
+          "titulo": "niños y niñas Salvador Dali Money Heist The Paper House Overol Monos p"
+        },
+        {
+          "product_id": "B01L73QKXY",
+          "esci": "sin juicio",
+          "titulo": "Guirca- Disfraz adulta heroína, Color amarillo y negro, Talla 38-44 (8"
+        },
+        {
+          "product_id": "B08JCX3CJP",
+          "esci": "sin juicio",
+          "titulo": "Funidelia | Disfraz de El Resplandor Oficial para Mujer Talla S ▶ The "
+        },
+        {
+          "product_id": "B08JD3JY2Y",
+          "esci": "sin juicio",
+          "titulo": "Funidelia | Disfraz de Harley Quinn - Escuadrón Suicida Oficial para M"
+        },
+        {
+          "product_id": "B016OXRKXQ",
+          "esci": "sin juicio",
+          "titulo": "Disfraz de Rey Mago Rojo para niños en varias tallas"
+        }
+      ],
+      "solo_text": [
+        {
+          "product_id": "B07TG2VB9F",
+          "esci": "sin juicio",
+          "titulo": "LOLANTA Traje de Hombre de Hago de Oz para Niñas Traje de Hombre de Ho"
+        },
+        {
+          "product_id": "B07YG1C7D8",
+          "esci": "sin juicio",
+          "titulo": "Fossenfeliz Disfraces Medievales Mujer de Bruja Reina, Vestidos de Fie"
+        },
+        {
+          "product_id": "B07JCK13L4",
+          "esci": "sin juicio",
+          "titulo": "WIDMANN-Mad Joker Disfraz, multicolor, (XS) (WDM08039)"
+        },
+        {
+          "product_id": "B0753RX9VR",
+          "esci": "sin juicio",
+          "titulo": "WIDMANN-Disfraz para adultos Malefica, large (03703)"
+        },
+        {
+          "product_id": "B09H42YXHC",
+          "esci": "sin juicio",
+          "titulo": "HONGXUNJIE Halloween Mono de Ladrón de Banco para Carnaval,Disfraz de "
+        },
+        {
+          "product_id": "B07HHX8TNL",
+          "esci": "sin juicio",
+          "titulo": "tianxinxishop Disfraz de Jon Snow para Hombre Disfraz de Rey Knight Me"
+        },
+        {
+          "product_id": "B0161N7XAO",
+          "esci": "sin juicio",
+          "titulo": "Guirca- Disfraz adulta súperstar, Talla 38-40 (80841.0)"
+        },
+        {
+          "product_id": "B00EM9ZVAY",
+          "esci": "sin juicio",
+          "titulo": "ORION COSTUMES unisexo Primo Eso Halloween peliculas disfraz"
+        }
+      ]
+    },
+    "38249": {
+      "texto": "estantes sin taladro habitacion",
+      "solape_top10": 0.1,
+      "ndcg_text": 0.1487639058405727,
+      "ndcg_title": 0.0,
+      "judged_text": 0.2,
+      "judged_title": 0.0,
+      "solo_title": [
+        {
+          "product_id": "B08K3D486D",
+          "esci": "sin juicio",
+          "titulo": "Amazfit Stainless Watch, Unisex-Adult"
+        },
+        {
+          "product_id": "2370551410",
+          "esci": "sin juicio",
+          "titulo": "Le fleuve sans rives: Traité imaginaire"
+        },
+        {
+          "product_id": "B013CWTW6K",
+          "esci": "sin juicio",
+          "titulo": "Nars - Colorete Reckless"
+        },
+        {
+          "product_id": "8417113630",
+          "esci": "sin juicio",
+          "titulo": "Panadería y pastelería Sin Gluten"
+        },
+        {
+          "product_id": "B08YMWKHZT",
+          "esci": "sin juicio",
+          "titulo": "ecoYoga Limpiador de esterillas sin pulverizador"
+        },
+        {
+          "product_id": "B00CWZRPWW",
+          "esci": "sin juicio",
+          "titulo": "ARTICULOS SIN MARCA PREDETERM 2-0083 Rueda"
+        },
+        {
+          "product_id": "B01869TZ70",
+          "esci": "sin juicio",
+          "titulo": "Bright Starts, Llaves Mordedores"
+        },
+        {
+          "product_id": "B0751957W2",
+          "esci": "sin juicio",
+          "titulo": "ANNETTE, Sujetador Post Operatorio y Deportivo sin aro y sin costuras "
+        },
+        {
+          "product_id": "B0731F1C7K",
+          "esci": "sin juicio",
+          "titulo": "Queso Sandwich Larsa Sin Lactosa"
+        }
+      ],
+      "solo_text": [
+        {
+          "product_id": "B08KSL2NGZ",
+          "esci": "sin juicio",
+          "titulo": "McFly - Nowhere Left To Run"
+        },
+        {
+          "product_id": "B098GX2DDJ",
+          "esci": "sin juicio",
+          "titulo": "Máscaras sin nombre"
+        },
+        {
+          "product_id": "B07TJKBT7T",
+          "esci": "sin juicio",
+          "titulo": "Lawless Darkness [Vinilo]"
+        },
+        {
+          "product_id": "B08BWTFMV4",
+          "esci": "E",
+          "titulo": "KES Estanteria Baño sin Taladro Baldas Pared sin Agujero con Orificio "
+        },
+        {
+          "product_id": "1661380700",
+          "esci": "sin juicio",
+          "titulo": "Consolación a Polibio"
+        },
+        {
+          "product_id": "B00000JALK",
+          "esci": "sin juicio",
+          "titulo": "You Stole the Sun from.."
+        },
+        {
+          "product_id": "B07WGWMTCG",
+          "esci": "sin juicio",
+          "titulo": "Homecoming - Season 1"
+        },
+        {
+          "product_id": "B06XKKSPGG",
+          "esci": "sin juicio",
+          "titulo": "Angeles sin alas"
+        },
+        {
+          "product_id": "B09BHVMCC3",
+          "esci": "E",
+          "titulo": "Yuforest-Estantería Flotantes Negro Baldas,Estante de Exhibición Colga"
+        }
+      ]
+    },
+    "43240": {
+      "texto": "funda ipad air 4 sin tapa",
+      "solape_top10": 0.6,
+      "ndcg_text": 0.9021814372008532,
+      "ndcg_title": 0.8339096563431521,
+      "judged_text": 1.0,
+      "judged_title": 0.9,
+      "solo_title": [
+        {
+          "product_id": "B092VN3C4H",
+          "esci": "E",
+          "titulo": "AROYI Funda y Protector de Pantalla Compatible con iPad Air 4 Generaci"
+        },
+        {
+          "product_id": "B08KTS1FZT",
+          "esci": "S",
+          "titulo": "KHOMO Funda iPad Air 4, 10.9 2020 Origami Smart Cover Tapa Delantera y"
+        },
+        {
+          "product_id": "B08G42DW2L",
+          "esci": "S",
+          "titulo": "TiMOVO Funda Compatible con Nuevo iPad Air 4ª Generación, iPad Air 10."
+        },
+        {
+          "product_id": "B07WDLJWQG",
+          "esci": "sin juicio",
+          "titulo": "Xiaomi Mi Router 4A Gigabit Edition"
+        }
+      ],
+      "solo_text": [
+        {
+          "product_id": "B08ZS57R32",
+          "esci": "S",
+          "titulo": "Fintie Funda Compatible con iPad Air 10,9\" (4.ª Generación, 2020) - Ca"
+        },
+        {
+          "product_id": "B08LYB2GP9",
+          "esci": "E",
+          "titulo": "SupCase Funda iPad Air 4 10.9 Inch (2020) [Unicorn Beetle Pro Series] "
+        },
+        {
+          "product_id": "B08FT5QDWJ",
+          "esci": "E",
+          "titulo": "Dadanism Funda Compatible con iPad Air 4 (4ª Generación) iPad 10,9\" 20"
+        },
+        {
+          "product_id": "B09BCW927H",
+          "esci": "E",
+          "titulo": "Dadanism Funda Compatible con iPad Air 4 Generación iPad 10,9 Pulgadas"
+        }
+      ]
+    },
+    "61533": {
+      "texto": "lentejas sin gluten",
+      "solape_top10": 0.8,
+      "ndcg_text": 1.0,
+      "ndcg_title": 0.9363792118010482,
+      "judged_text": 1.0,
+      "judged_title": 0.9,
+      "solo_title": [
+        {
+          "product_id": "B07BXN33GQ",
+          "esci": "E",
+          "titulo": "Felicia - Fusilli - Pasta Hecha 100% de Harinas de Lentejas Rojas - Si"
+        },
+        {
+          "product_id": "8417113630",
+          "esci": "sin juicio",
+          "titulo": "Panadería y pastelería Sin Gluten"
+        }
+      ],
+      "solo_text": [
+        {
+          "product_id": "B079ZYKLFD",
+          "esci": "E",
+          "titulo": "LITORAL Vegetal Lentejas con Verduras - Plato Preparado Sin Gluten - P"
+        },
+        {
+          "product_id": "B07FNQ3DHK",
+          "esci": "E",
+          "titulo": "Casa Amella, Lentejas Ecológicas - 6 de 330gr"
+        }
+      ]
+    }
+  },
+  "ids_top10": {
+    "text": {
+      "13357": [
+        "B091BB18QV",
+        "B015FMZ4MQ",
+        "B07S852KTG",
+        "B07S946NHS",
+        "B091BWS8VF",
+        "B00YMT0IKW",
+        "B07S37RMMP",
+        "B00L2IQYWW",
+        "B07S4CB9VT",
+        "B00YMSZDZS"
+      ],
+      "18868": [
+        "B07VQJFQBD",
+        "B0714N7942",
+        "B07XBNRNZQ",
+        "B06X9WSSLL",
+        "B079FTG3Z7",
+        "B071RN7FHT",
+        "B07PL1648Y",
+        "B00CBSC9YE",
+        "B07S8V24XR",
+        "B079FXFQ7C"
+      ],
+      "28703": [
+        "B08FC69VMH",
+        "B08GYFBKD4",
+        "B083BM815K",
+        "B00O6T7N2O",
+        "B08M3LJX5H",
+        "B08822GWJV",
+        "B08HZ3YBPH",
+        "B092JB6FPY",
+        "B08TX2KN7L",
+        "B08SWF4FZ2"
+      ],
+      "31224": [
+        "B07HP6XKC6",
+        "B006Q8VAL8",
+        "B01NARXQ2E",
+        "B07FPFLGNL",
+        "B00CES5A60",
+        "B08753P4LZ",
+        "B01MU31H1P",
+        "0130085316",
+        "B07YFFGWR5",
+        "B07CQ5RQX9"
+      ],
+      "33633": [
+        "B07TG2VB9F",
+        "B07YG1C7D8",
+        "B07JCK13L4",
+        "B0753RX9VR",
+        "B09H42YXHC",
+        "B004RZL7UG",
+        "B07HHX8TNL",
+        "B0161N7XAO",
+        "B00EM9ZVAY",
+        "B00X1ASPGM"
+      ],
+      "38249": [
+        "1683258703",
+        "B08KSL2NGZ",
+        "B098GX2DDJ",
+        "B07TJKBT7T",
+        "B08BWTFMV4",
+        "1661380700",
+        "B00000JALK",
+        "B07WGWMTCG",
+        "B06XKKSPGG",
+        "B09BHVMCC3"
+      ],
+      "43240": [
+        "B08ZS57R32",
+        "B08LYB2GP9",
+        "B08KPYKNWZ",
+        "B08MJBJWLP",
+        "B08FT5QDWJ",
+        "B09BCW927H",
+        "B08L6GSP7S",
+        "B08LZYZ1FJ",
+        "B08MQ42Z6P",
+        "B08DKWQD8R"
+      ],
+      "61533": [
+        "B01M31TMH8",
+        "B01I5JVBZK",
+        "B084BPS1LS",
+        "B01MSTVEZN",
+        "B0837V9T36",
+        "B07QB8484Y",
+        "B00WGOY7O8",
+        "B079ZYKLFD",
+        "B07FNQ3DHK",
+        "B07QB8484X"
+      ]
+    },
+    "title": {
+      "13357": [
+        "B01MV80F5C",
+        "B00L2IQYWW",
+        "B015FMZ4MQ",
+        "B091BWS8VF",
+        "B07S852KTG",
+        "B07KGJLV7K",
+        "B091BB18QV",
+        "B07CXLHYBZ",
+        "B0749RNYJ6",
+        "B00CWZRPWW"
+      ],
+      "18868": [
+        "B079FTG3Z7",
+        "B07H97VGBP",
+        "B079FXFQ7C",
+        "B071P9Y9GD",
+        "B072FRGG6S",
+        "B07JZ62WYD",
+        "B071RN7FHT",
+        "B07NW4S3HM",
+        "B0714N7942",
+        "B07MVR71LL"
+      ],
+      "28703": [
+        "B083BM815K",
+        "B08FC69VMH",
+        "B07XT5ZSJD",
+        "B092JB6FPY",
+        "B08V54D9JP",
+        "B00O6T7N2O",
+        "B08822GWJV",
+        "B08HZ3YBPH",
+        "B077NHFMM4",
+        "B08M3LJX5H"
+      ],
+      "31224": [
+        "B01NARXQ2E",
+        "B006Q8VAL8",
+        "B01MU31H1P",
+        "B07CQ5RQX9",
+        "B01869TZ70",
+        "B091284CCX",
+        "B07QD59N5H",
+        "B07YY3ZWCP",
+        "B00CES5A60",
+        "B089M8K16G"
+      ],
+      "33633": [
+        "B00X1ASPGM",
+        "B07NY97H69",
+        "B07Z87ZBFZ",
+        "B004RZL7UG",
+        "B01AI50JI4",
+        "B07X9XZNQS",
+        "B01L73QKXY",
+        "B08JCX3CJP",
+        "B08JD3JY2Y",
+        "B016OXRKXQ"
+      ],
+      "38249": [
+        "B08K3D486D",
+        "2370551410",
+        "1683258703",
+        "B013CWTW6K",
+        "8417113630",
+        "B08YMWKHZT",
+        "B00CWZRPWW",
+        "B01869TZ70",
+        "B0751957W2",
+        "B0731F1C7K"
+      ],
+      "43240": [
+        "B092VN3C4H",
+        "B08MJBJWLP",
+        "B08KTS1FZT",
+        "B08L6GSP7S",
+        "B08G42DW2L",
+        "B08LZYZ1FJ",
+        "B08KPYKNWZ",
+        "B07WDLJWQG",
+        "B08DKWQD8R",
+        "B08MQ42Z6P"
+      ],
+      "61533": [
+        "B01M31TMH8",
+        "B07BXN33GQ",
+        "B01I5JVBZK",
+        "B084BPS1LS",
+        "B0837V9T36",
+        "B07QB8484X",
+        "B07QB8484Y",
+        "B00WGOY7O8",
+        "B01MSTVEZN",
+        "8417113630"
+      ]
+    }
+  }
+}
